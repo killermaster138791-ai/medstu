@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اپیدمیولوژی گوردیس (ویرایش ۶) — آموزش تعاملی فصل ۱ و ۲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==================== متغیرهای طراحی (روشن و تاریک) ==================== */
+    :root {
+      --bg-app: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card-book: #ffffff;
+      --bg-card-tutor: #f0f4ff;
+      --bg-card-tip: #fffbeb;
+      --border-color: #e2e8f0;
+      --border-tutor: #c7d2fe;
+      --border-tip: #fde68a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-size-base: 16px;
+      --sidebar-width: 300px;
+      --notes-width: 320px;
+    }
+
+    body.dark {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-card-book: #111827;
+      --bg-card-tutor: #172038;
+      --bg-card-tip: #292211;
+      --border-color: #1f2937;
+      --border-tutor: #312e81;
+      --border-tip: #78350f;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --accent-soft: #1e1b4b;
+      --emerald: #34d399;
+      --emerald-soft: #064e3b;
+      --rose: #fb7185;
+      --rose-soft: #4c0519;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* اسکرول‌بار سفارشی */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b866; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b99; }
+
+    /* ==================== ساختار کلی صفحه ==================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* نوار ابزار بالایی */
+    .topbar {
+      height: 60px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-icon {
+      padding: 7px 9px;
+    }
+
+    /* بدنه اصلی */
+    .workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ==================== سایدبار فهرست فصل‌ها (راست) ==================== */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, width 0.25s ease;
+      z-index: 30;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      overflow: hidden;
+      border-left: none;
+    }
+
+    .sidebar-search {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .toc-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .chapter-group {
+      margin-bottom: 14px;
+    }
+
+    .chapter-header {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 6px 10px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-item {
+      width: 100%;
+      text-align: right;
+      padding: 9px 11px;
+      margin-bottom: 4px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: all 0.15s;
+      line-height: 1.5;
+    }
+
+    .toc-item:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .toc-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .toc-badge {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .toc-item.active .toc-badge {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ==================== ناحیه اصلی مطالعه ==================== */
+    .reader-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .section-topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+    }
+
+    .view-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .view-tab.active {
+      background: var(--bg-surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reader-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px 64px;
+    }
+
+    .reader-container {
+      max-width: 880px;
+      margin: 0 auto;
+      font-size: var(--font-size-base);
+    }
+
+    .section-hero {
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.45em;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    /* کارت‌های محتوا */
+    .content-card {
+      background: var(--bg-card-book);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .content-card.tutor-card {
+      background: var(--bg-card-tutor);
+      border-color: var(--border-tutor);
+    }
+
+    .content-card.diagram-card {
+      background: var(--bg-surface);
+      border-color: var(--border-color);
+    }
+
+    .card-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .card-label-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prose p {
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .prose h4 {
+      font-size: 1.05em;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 16px 0 8px;
+    }
+
+    .prose ul, .prose ol {
+      padding-right: 22px;
+      margin-bottom: 12px;
+    }
+
+    .prose li {
+      margin-bottom: 6px;
+    }
+
+    .exam-tip {
+      background: var(--bg-card-tip);
+      border: 1px solid var(--border-tip);
+      border-right: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.92em;
+    }
+
+    .exam-tip strong {
+      color: #b45309;
+    }
+    body.dark .exam-tip strong {
+      color: #fbbf24;
+    }
+
+    /* جداول آموزشی */
+    .study-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88em;
+      text-align: right;
+    }
+
+    .study-table th, .study-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .study-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .study-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* نمودارهای SVG */
+    .diagram-box {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+    }
+
+    .diagram-caption {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* دکمه‌های ناوبری پایین فصل */
+    .section-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* ==================== هایلایت متن ==================== */
+    .hl-yellow { background-color: #fef08a; color: #0f172a; padding: 1px 2px; border-radius: 4px; }
+    .hl-green  { background-color: #bbf7d0; color: #0f172a; padding: 1px 2px; border-radius: 4px; }
+    .hl-blue   { background-color: #bfdbfe; color: #0f172a; padding: 1px 2px; border-radius: 4px; }
+    .hl-pink   { background-color: #fbcfe8; color: #0f172a; padding: 1px 2px; border-radius: 4px; }
+
+    /* نوار شناور هایلایت */
+    #highlight-popover {
+      position: fixed;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 6px 8px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      transform: translate(-50%, -100%);
+    }
+
+    .hl-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .hl-swatch:hover { transform: scale(1.18); }
+
+    .hl-remove-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .hl-remove-btn:hover { background: rgba(255,255,255,0.15); }
+
+    /* ==================== پنل یادداشت‌های من (چپ) ==================== */
+    .notes-panel {
+      width: var(--notes-width);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.25s ease;
+      z-index: 30;
+    }
+
+    .notes-panel.collapsed {
+      width: 0;
+      overflow: hidden;
+      border-right: none;
+    }
+
+    .notes-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .notes-composer {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 78px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      resize: vertical;
+      outline: none;
+    }
+    .notes-textarea:focus { border-color: var(--accent); }
+
+    .notes-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note-item {
+      background: var(--bg-card-tip);
+      border: 1px solid var(--border-tip);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .note-item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-tip);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .note-actions button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    .note-actions button:hover { color: var(--rose); }
+
+    /* ==================== آزمون تعاملی فصل ۲ ==================== */
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      font-size: 0.93em;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); }
+    .quiz-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); font-weight: 700; }
+    .quiz-opt.wrong   { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88em;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok   { background: var(--emerald-soft); color: var(--emerald); }
+    .quiz-feedback.err  { background: var(--rose-soft); color: var(--rose); }
+
+    /* نوتیفیکیشن (Toast) */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    /* واکنش‌گرایی برای موبایل و تبلت */
+    @media (max-width: 960px) {
+      .sidebar, .notes-panel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar { right: 0; }
+      .notes-panel { left: 0; }
+      .brand-sub, .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== نوار ابزار بالایی ==================== -->
+    <header class="topbar">
+      <div class="topbar-group">
+        <button id="btn-toggle-sidebar" class="btn btn-icon" title="باز و بسته کردن فهرست فصل‌ها">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">اپیدمیولوژی گوردیس (ویرایش ۶)</div>
+            <div class="brand-sub">کتاب تعاملی فصل ۱ و ۲ — مطالعه، هایلایت و یادداشت (آفلاین)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-group">
+        <button id="btn-font-dec" class="btn btn-icon" title="کوچک کردن فونت">A-</button>
+        <button id="btn-font-inc" class="btn btn-icon" title="بزرگ کردن فونت">A+</button>
+        <button id="btn-theme" class="btn btn-icon" title="تغییر حالت روشن / تاریک">
+          <svg id="icon-theme" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="btn-toggle-notes" class="btn btn-primary" title="باز و بسته کردن پنل یادداشت‌های من">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span class="hide-sm">یادداشت‌های من</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== بدنه اصلی ==================== -->
+    <div class="workspace">
+      <!-- سایدبار راست: فهرست فصل‌ها -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-search">
+          <input id="search-input" class="search-input" type="text" placeholder="جستجو در سرفصل‌های فصل ۱ و ۲..." />
+        </div>
+        <nav id="toc-list" class="toc-list"></nav>
+      </aside>
+
+      <!-- ناحیه مطالعه مرکزی -->
+      <main class="reader-area">
+        <div class="section-topbar">
+          <div class="view-tabs" id="view-tabs">
+            <button class="view-tab active" data-mode="all">مطالعه کامل</button>
+            <button class="view-tab" data-mode="book">متن کتاب</button>
+            <button class="view-tab" data-mode="tutor">توضیح آموزشی و نکات</button>
+            <button class="view-tab" data-mode="diagram">تصاویر و نمودارها</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:11.5px; color:var(--text-muted);" class="hide-sm">برای هایلایت، متن را انتخاب کنید</span>
+            <button id="btn-clear-hl" class="btn" style="font-size:11.5px; padding:5px 9px;" title="پاک کردن هایلایت‌های این بخش">پاک کردن هایلایت‌ها</button>
+          </div>
+        </div>
+
+        <div class="reader-scroll" id="reader-scroll">
+          <div class="reader-container" id="reader-container">
+            <!-- محتوای هر بخش به صورت پویا اینجا رندر می‌شود -->
+          </div>
+        </div>
+      </main>
+
+      <!-- سایدبار چپ: پنل یادداشت‌های من -->
+      <aside id="notes-panel" class="notes-panel">
+        <div class="notes-header">
+          <span>یادداشت‌های این بخش</span>
+          <button id="btn-export-notes" class="btn" style="padding:4px 8px; font-size:11px;" title="دانلود تمام یادداشت‌های هر دو فصل">دانلود همه</button>
+        </div>
+        <div class="notes-composer">
+          <textarea id="note-input" class="notes-textarea" placeholder="نکته یا خلاصه خود را برای این سرفصل بنویسید..."></textarea>
+          <button id="btn-add-note" class="btn btn-primary" style="width:100%;">افزودن یادداشت</button>
+        </div>
+        <div id="notes-list" class="notes-list"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- نوار شناور هایلایت -->
+  <div id="highlight-popover">
+    <span style="font-size:11px; color:#cbd5e1; margin-left:2px;">هایلایت:</span>
+    <button class="hl-swatch" data-color="hl-yellow" style="background:#fef08a;" title="زرد"></button>
+    <button class="hl-swatch" data-color="hl-green"  style="background:#bbf7d0;" title="سبز"></button>
+    <button class="hl-swatch" data-color="hl-blue"   style="background:#bfdbfe;" title="آبی"></button>
+    <button class="hl-swatch" data-color="hl-pink"   style="background:#fbcfe8;" title="صورتی"></button>
+    <button class="hl-remove-btn" id="btn-unhighlight">حذف</button>
+  </div>
+
+  <!-- نوتیفیکیشن -->
+  <div id="toast"></div>
+
+  <script>
+    /* ==================== داده‌های کامل فصل ۱ و ۲ اپیدمیولوژی گوردیس ==================== */
+    const BOOK_SECTIONS = [
+      // ==================== فصل ۱ ====================
+      {
+        id: 'ch1-1',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶ کتاب)',
+        shortNum: '۱-۱',
+        title: 'اپیدمیولوژی چیست و اهداف آن کدامند؟',
+        pages: 'صفحه ۱۸ و ۱۹ کتاب',
+        bookHtml: `
+          <p><strong>اپیدمیولوژی چیست؟</strong> اپیدمیولوژی مطالعه چگونگی توزیع بیماری در جمعیت‌ها و عوامل مؤثر یا تعیین‌کننده در این توزیع است. چرا یک بیماری در بعضی از افراد رخ می‌دهد ولی در بعضی دیگر رخ نمی‌دهد؟ اپیدمیولوژی بر این فرض اساسی استوار است که توزیع بیماری، ناخوشی و برخورداری از سلامت کامل <strong>تصادفی نیست</strong>. هر کدام از ما دارای صفات و ویژگی‌های خاصی هستیم (ژنتیکی، محیطی، رفتاری و اجتماعی) که ما را مستعد ابتلا به بیماری‌های مختلف می‌کند یا از ابتلا به آن‌ها محافظت می‌نماید.</p>
+          <p><strong>تعریف جامع و پذیرفته‌شده اپیدمیولوژی:</strong> «مطالعه توزیع و تعیین‌کننده‌های حالات یا رویدادهای مربوط به سلامتی در جمعیت‌های مشخص و <em>کاربرد این مطالعه در کنترل مسائل سلامتی</em>». نکته در خور توجه در این تعریف آن است که علاوه بر توصیف محتوای اپیدمیولوژی، مقصود یا هدف از انجام بررسی‌های اپیدمیولوژیک نیز در آن گنجانده شده است.</p>
+          <h4>پنج هدف اصلی اپیدمیولوژی:</h4>
+          <ol>
+            <li><strong>شناسایی سبب (اتیولوژی) یا علت بیماری و عوامل خطرساز آن:</strong> یعنی عواملی که خطر ابتلای فرد به بیماری را افزایش می‌دهند؛ شناخت نحوه سرایت از فرد به فرد یا مخزن غیرانسانی، برای پایه‌ریزی برنامه‌های پیشگیری، درمان و واکسن.</li>
+            <li><strong>تعیین گستردگی و دامنه بیماری در جامعه:</strong> بیماری چه باری بر جامعه تحمیل می‌کند؟ این اطلاعات برای برنامه‌ریزی امکانات و خدمات سلامتی و تربیت نیروی انسانی ضروری است.</li>
+            <li><strong>مطالعه سیر طبیعی و پیش‌آگهی بیماری:</strong> شناسایی سیر طبیعی بیماری در حالت پایه و برحسب مقادیر کمی، تا بتوانیم اثربخشی درمان‌ها و روش‌های پیشگیری جدید را با داده‌های پایه مقایسه کنیم.</li>
+            <li><strong>ارزیابی اقدامات قبلی و جدید پیشگیری، درمان و ارائه مراقبت‌های سلامتی:</strong> مثلاً آیا غربالگری سرطان پروستات با آزمایش PSA طول عمر بیماران را افزایش می‌دهد؟</li>
+            <li><strong>پایه‌ریزی برای اتخاذ سیاست‌ها و خط‌مشی‌های عمومی:</strong> تصمیم‌گیری درباره مسائل محیطی، ژنتیکی و شغلی؛ مثل اثر پرتوهای الکترومغناطیسی تلفن همراه، سطح ازن و ذرات معلق هوا، گاز رادون در منازل و خطرات شغلی.</li>
+          </ol>
+        `,
+        tutorHtml: `
+          <p>اگر بخواهیم خیلی ساده بگوییم، <strong>اپیدمیولوژیست مثل یک کارآگاه در سطح جامعه است</strong>. پزشک بالینی روی یک بیمار تمرکز می‌کند، اما اپیدمیولوژیست به کل جمعیت نگاه می‌کند تا بفهمد چه کسی، چرا، کجا و چطور بیمار می‌شود و چگونه می‌توان جلوی آن را گرفت.</p>
+          <ul>
+            <li><strong>توزیع (Distribution):</strong> یعنی بیماری چگونه بین افراد، مکان‌ها و زمان‌های مختلف پخش شده است.</li>
+            <li><strong>تعیین‌کننده‌ها (Determinants):</strong> یعنی علل و عوامل خطری که باعث این توزیع شده‌اند (ژنتیک + محیط + سبک زندگی).</li>
+          </ul>
+          <div class="exam-tip">
+            <strong>نکته امتحانی مهم:</strong> در تعریف جامع اپیدمیولوژی (لست/پورتا)، ویژگی متمایزکننده نسبت به تعریف ساده، اضافه شدن عبارت <strong>«کاربرد این مطالعه در کنترل مسائل سلامتی»</strong> است؛ یعنی اپیدمیولوژی صرفاً یک علم توصیفی نیست، بلکه هدف نهایی آن <em>مداخله و پیشگیری</em> است.
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۱-۱: پنج هدف بنیادین دانش اپیدمیولوژی در سلامت عمومی',
+        diagramSvg: `
+          <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="270" fill="#f8fafc" rx="12"/>
+            <text x="380" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">۵ هدف اصلی اپیدمیولوژی</text>
+            <g transform="translate(20, 60)">
+              <rect x="0" y="0" width="132" height="175" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+              <circle cx="66" cy="34" r="18" fill="#4f46e5"/><text x="66" y="40" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">۱</text>
+              <text x="66" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">شناسایی علت</text>
+              <text x="66" y="98" text-anchor="middle" font-size="11" fill="#475569">اتیولوژی و عوامل</text>
+              <text x="66" y="116" text-anchor="middle" font-size="11" fill="#475569">خطرساز بیماری</text>
+              <text x="66" y="148" text-anchor="middle" font-size="10" fill="#4f46e5">پایه پیشگیری</text>
+            </g>
+            <g transform="translate(167, 60)">
+              <rect x="0" y="0" width="132" height="175" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+              <circle cx="66" cy="34" r="18" fill="#059669"/><text x="66" y="40" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">۲</text>
+              <text x="66" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#064e3b">گستردگی بیماری</text>
+              <text x="66" y="98" text-anchor="middle" font-size="11" fill="#475569">تعیین بار بیماری</text>
+              <text x="66" y="116" text-anchor="middle" font-size="11" fill="#475569">در کل جامعه</text>
+              <text x="66" y="148" text-anchor="middle" font-size="10" fill="#059669">تخصیص منابع</text>
+            </g>
+            <g transform="translate(314, 60)">
+              <rect x="0" y="0" width="132" height="175" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+              <circle cx="66" cy="34" r="18" fill="#d97706"/><text x="66" y="40" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">۳</text>
+              <text x="66" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">سیر طبیعی</text>
+              <text x="66" y="98" text-anchor="middle" font-size="11" fill="#475569">بررسی پیش‌آگهی</text>
+              <text x="66" y="116" text-anchor="middle" font-size="11" fill="#475569">و شدت بیماری</text>
+              <text x="66" y="148" text-anchor="middle" font-size="10" fill="#d97706">مبنای مقایسه</text>
+            </g>
+            <g transform="translate(461, 60)">
+              <rect x="0" y="0" width="132" height="175" rx="12" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.5"/>
+              <circle cx="66" cy="34" r="18" fill="#0284c7"/><text x="66" y="40" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">۴</text>
+              <text x="66" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">ارزیابی مداخلات</text>
+              <text x="66" y="98" text-anchor="middle" font-size="11" fill="#475569">سنجش اثربخشی</text>
+              <text x="66" y="116" text-anchor="middle" font-size="11" fill="#475569">درمان و غربالگری</text>
+              <text x="66" y="148" text-anchor="middle" font-size="10" fill="#0284c7">مثل تست PSA</text>
+            </g>
+            <g transform="translate(608, 60)">
+              <rect x="0" y="0" width="132" height="175" rx="12" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+              <circle cx="66" cy="34" r="18" fill="#db2777"/><text x="66" y="40" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">۵</text>
+              <text x="66" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">سیاست‌گذاری</text>
+              <text x="66" y="98" text-anchor="middle" font-size="11" fill="#475569">قوانین محیطی،</text>
+              <text x="66" y="116" text-anchor="middle" font-size="11" fill="#475569">شغلی و عمومی</text>
+              <text x="66" y="148" text-anchor="middle" font-size="10" fill="#db2777">ارتقای سلامت</text>
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: 'ch1-2',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶ کتاب)',
+        shortNum: '۱-۲',
+        title: 'تغییر الگوهای سلامت و گذار اپیدمیولوژیک',
+        pages: 'صفحه ۱۹ تا ۲۲ کتاب',
+        bookHtml: `
+          <p>یکی از وظایف اصلی اپیدمیولوژی یافتن سرنخ تغییراتی است که به تدریج و با گذشت زمان در مسائل سلامت جامعه رخ می‌دهند. در سال ۱۸۳۹ در گورستانی در دادلی انگلستان اعلانی نصب شده بود که به دلیل پر شدن قبرستان از قربانیان <strong>وبا</strong>، دیگر اجازه دفن فوت‌شدگان وبا را در آن نمی‌دادند؛ این نشان می‌دهد در قرن نوزدهم بیماری‌های عفونی چالش اول بودند.</p>
+          <p><strong>مقایسه علل مرگ در آمریکا (۱۹۰۰ در برابر ۲۰۱۴):</strong> در سال ۱۹۰۰، سه علت اصلی مرگ را بیماری‌های عفونی تشکیل می‌دادند: <strong>پنومونی و آنفلوانزا</strong>، <strong>سل (توبرکولوز)</strong> و <strong>اسهال و انتریت</strong>. اما در سال ۲۰۱۴، سه علت اصلی مرگ عبارت بودند از: <strong>بیماری‌های قلبی (۲۳.۴٪)</strong>، <strong>سرطان (۲۲.۵٪)</strong> و <strong>بیماری‌های مزمن تنفسی تحتانی (۵.۶٪)</strong> که مجموعاً حدود <strong>۵۵٪ کل مرگ‌ها</strong> را تشکیل می‌دهند.</p>
+          <p><strong>گذار اپیدمیولوژیک (Epidemiologic Transition):</strong> به تدریج که کشورها صنعتی می‌شوند، الگوی مرگ‌ومیر آن‌ها از بیماری‌های عفونی به سمت بیماری‌های مزمن و غیرواگیر تغییر می‌یابد. با این حال، حتی در کشورهای صنعتی نیز به دلیل ظهور عفونت <strong>HIV</strong> و بازگشت سل، بیماری‌های عفونی مجدداً به یکی از چالش‌های سلامت تبدیل شده‌اند.</p>
+          <p><strong>تغییر امید به زندگی (۱۹۰۰ تا ۲۰۱۴):</strong> سال‌های باقی‌مانده عمر در <strong>بدو تولد</strong> در تمام گروه‌های نژادی و جنسی افزایش چشمگیری داشته (بیشترین افزایش بین ۱۹۰۰ تا ۱۹۵۰)، اما در <strong>۶۵ سالگی</strong> افزایش بسیار اندکی دیده می‌شود. علت اصلی افزایش امید به زندگی در بدو تولد، کاهش شدید مرگ‌ومیر شیرخواران و بیماری‌های دوران کودکی است.</p>
+        `,
+        tutorHtml: `
+          <p><strong>گذار اپیدمیولوژیک</strong> یکی از مفاهیم کلیدی فصل اول است: جوامع سنتی و در حال توسعه بیشتر درگیر بیماری‌های عفونی‌اند، اما با صنعتی شدن، بهداشت و واکسیناسیون بهتر می‌شود، مردم عمر بیشتری می‌کنند و به جای عفونت، درگیر بیماری‌های مزمن (قلب، سرطان، دیابت) می‌شوند.</p>
+          <div class="exam-tip">
+            <strong>سوال پرتکرار امتحانی:</strong> چرا امید به زندگی در بدو تولد بین ۱۹۰۰ تا ۱۹۵۰ جهش بزرگی داشت ولی در ۶۵ سالگی تغییر کمی کرد؟<br/>
+            <strong>پاسخ:</strong> چون موفقیت اصلی پزشکی و بهداشت در کاهش <strong>مرگ‌ومیر شیرخواران و کودکان</strong> بوده است، نه در افزایش چشمگیر طول عمر سالمندان بالای ۶۵ سال!
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۱-۲: مقایسه علل اصلی مرگ در ایالات متحده (۱۹۰۰ عفونی در برابر ۲۰۱۴ مزمن)',
+        diagramSvg: `
+          <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="280" fill="#f8fafc" rx="12"/>
+            <text x="380" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">گذار اپیدمیولوژیک: مقایسه علل اصلی مرگ (در ۱۰۰,۰۰۰ نفر)</text>
+            <!-- ستون ۱۹۰۰ -->
+            <text x="570" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#7c3aed">سال ۱۹۰۰ (غالب: عفونی)</text>
+            <rect x="420" y="80" width="210" height="26" rx="5" fill="#8b5cf6"/><text x="640" y="98" font-size="11.5" fill="#1e293b">پنومونی و آنفلوانزا (~۲۱۰)</text>
+            <rect x="440" y="118" width="190" height="26" rx="5" fill="#8b5cf6"/><text x="640" y="136" font-size="11.5" fill="#1e293b">سل / توبرکولوز (~۱۹۴)</text>
+            <rect x="485" y="156" width="145" height="26" rx="5" fill="#8b5cf6"/><text x="640" y="174" font-size="11.5" fill="#1e293b">اسهال و انتریت (~۱۴۳)</text>
+            <rect x="492" y="194" width="138" height="26" rx="5" fill="#f43f5e"/><text x="640" y="212" font-size="11.5" fill="#1e293b">بیماری قلبی (~۱۳۷)</text>
+            <!-- خط جداکننده -->
+            <line x1="380" y1="55" x2="380" y2="235" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+            <!-- ستون ۲۰۱۴ -->
+            <text x="190" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48">سال ۲۰۱۴ (غالب: مزمن)</text>
+            <rect x="190" y="80" width="167" height="26" rx="5" fill="#f43f5e"/><text x="180" y="98" text-anchor="end" font-size="11.5" fill="#1e293b">بیماری قلبی (۱۶۷)</text>
+            <rect x="196" y="118" width="161" height="26" rx="5" fill="#f43f5e"/><text x="180" y="136" text-anchor="end" font-size="11.5" fill="#1e293b">سرطان (۱۶۱)</text>
+            <rect x="316" y="156" width="41" height="26" rx="5" fill="#f43f5e"/><text x="180" y="174" text-anchor="end" font-size="11.5" fill="#1e293b">تنفسی مزمن (۴۰.۵)</text>
+            <rect x="316" y="194" width="41" height="26" rx="5" fill="#64748b"/><text x="180" y="212" text-anchor="end" font-size="11.5" fill="#1e293b">تصادفات (۴۰.۵)</text>
+            <!-- راهنما -->
+            <rect x="260" y="248" width="14" height="14" rx="3" fill="#8b5cf6"/><text x="252" y="259" text-anchor="end" font-size="11" fill="#475569">بیماری عفونی</text>
+            <rect x="400" y="248" width="14" height="14" rx="3" fill="#f43f5e"/><text x="392" y="259" text-anchor="end" font-size="11" fill="#475569">بیماری مزمن</text>
+            <rect x="520" y="248" width="14" height="14" rx="3" fill="#64748b"/><text x="512" y="259" text-anchor="end" font-size="11" fill="#475569">حوادث</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ch1-3',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶ کتاب)',
+        shortNum: '۱-۳',
+        title: 'اپیدمیولوژی، سطوح پیشگیری و طبابت بالینی',
+        pages: 'صفحه ۲۱ تا ۲۴ کتاب',
+        bookHtml: `
+          <p><strong>عوامل خطر غیرقابل تعدیل و قابل تعدیل:</strong> یکی از کاربردهای اصلی اپیدمیولوژی شناسایی زیرگروه‌های پرخطر است. ویژگی‌هایی مثل <strong>سن، جنس و نژاد</strong> غیرقابل تعدیل (Nonmodifiable) هستند، اما عواملی نظیر <strong>چاقی، رژیم غذایی، سیگار و روابط جنسی</strong> قابل تعدیل (Modifiable) بوده و هدف برنامه‌های پیشگیری قرار می‌گیرند.</p>
+          <h4>سه سطح پیشگیری:</h4>
+          <ul>
+            <li><strong>پیشگیری سطح اول (Primary):</strong> پیشگیری از بروز بیماری در فرد <em>سالم</em>؛ مثل واکسیناسیون یا ترک سیگار (که می‌تواند ۸۰ تا ۹۰٪ سرطان‌های ریه را ریشه‌کن کند).</li>
+            <li><strong>پیشگیری سطح دوم (Secondary):</strong> شناسایی زودرس بیماری در <em>مرحله پیش‌بالینی</em> (بیماری وجود دارد ولی هنوز علامت‌دار نشده) از طریق غربالگری؛ مثل ماموگرافی برای سرطان پستان، آزمایش خون مخفی مدفوع یا کولونوسکوپی برای سرطان کولون.</li>
+            <li><strong>پیشگیری سطح سوم (Tertiary):</strong> کاهش عوارض و ناتوانی در فردی که به <em>مرحله بالینی</em> بیماری وارد شده است؛ مثل درمان مناسب و فیزیوتراپی/توانبخشی پس از سکته مغزی.</li>
+          </ul>
+          <p><strong>دو رویکرد پیشگیری:</strong> <em>رویکرد مبتنی بر جمعیت</em> (کم‌هزینه، غیرتهاجمی و گسترده برای کل جامعه مثل توصیه‌های تغذیه‌ای رسانه‌ای) و <em>رویکرد پرخطر</em> (هدفمند برای زیرگروه پرخطر؛ می‌تواند پرهزینه‌تر و تهاجمی‌تر باشد مثل غربالگری کلسترول در کودکان خانواده‌های پرخطر). معمولاً ترکیب هر دو بهترین نتیجه را می‌دهد.</p>
+          <p><strong>اپیدمیولوژی و طبابت بالینی:</strong> طبابت بالینی در سه محور به داده‌های جمعیتی متکی است: ۱) <strong>تشخیص</strong> (مثلاً در گلودرد کودکان: زیر ۲ سال عمدتاً ویروسی، ۴ تا ۷ سال استرپتوکوک گروه A، و کودکان بزرگتر میکوپلاسما؛ یا سمع سوفل سیستولی نارسایی میترال)، ۲) <strong>پیش‌آگهی</strong> (تخمین بقا بر اساس تجربه گروه بزرگی از بیماران مشابه)، و ۳) <strong>انتخاب درمان</strong> (کارآزمایی بالینی تصادفی به عنوان استاندارد طلایی).</p>
+        `,
+        tutorHtml: `
+          <div class="study-table-wrap">
+            <table class="study-table">
+              <thead>
+                <tr><th>سطح پیشگیری</th><th>وضعیت فرد</th><th>هدف اصلی</th><th>مثال‌های کلیدی کتاب</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>سطح اول</strong></td><td>سالم (بدون بیماری)</td><td>جلوگیری از ایجاد بیماری</td><td>واکسیناسیون، ترک سیگار</td></tr>
+                <tr><td><strong>سطح دوم</strong></td><td>بیمار بدون علامت (پیش‌بالینی)</td><td>تشخیص زودرس و درمان مؤثرتر</td><td>ماموگرافی، خون مخفی مدفوع</td></tr>
+                <tr><td><strong>سطح سوم</strong></td><td>بیمار علامت‌دار (بالینی)</td><td>کاهش عوارض و ناتوانی</td><td>توانبخشی سکته مغزی، فیزیوتراپی</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="exam-tip">
+            <strong>نکته طلایی:</strong> هر وقت در تست عبارت «غربالگری» یا «مرحله پیش‌بالینی» دیدید، مربوط به <strong>پیشگیری سطح دوم</strong> است. اگر صحبت از «توانبخشی» یا «کاهش ناتوانی» بود، <strong>پیشگیری سطح سوم</strong> است.
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۱-۳: جایگاه سه سطح پیشگیری بر روی خط زمان سیر طبیعی بیماری',
+        diagramSvg: `
+          <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="220" fill="#f8fafc" rx="12"/>
+            <text x="380" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#1e293b">سیر طبیعی بیماری و محل مداخله سطوح پیشگیری</text>
+            <!-- خط زمان -->
+            <line x1="700" y1="120" x2="60" y2="120" stroke="#94a3b8" stroke-width="4"/>
+            <polygon points="60,120 74,112 74,128" fill="#94a3b8"/>
+            <!-- نقاط -->
+            <circle cx="620" cy="120" r="8" fill="#10b981"/>
+            <circle cx="400" cy="120" r="8" fill="#f59e0b"/>
+            <circle cx="180" cy="120" r="8" fill="#ef4444"/>
+            <!-- برچسب‌های زیر خط -->
+            <text x="620" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">فرد سالم</text>
+            <text x="400" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">شروع زیستی (پیش‌بالینی)</text>
+            <text x="180" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">ظهور علائم (بالینی)</text>
+            <!-- باکس‌های بالای خط -->
+            <rect x="530" y="50" width="180" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="620" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">پیشگیری سطح ۱</text>
+            <text x="620" y="92" text-anchor="middle" font-size="11" fill="#047857">واکسیناسیون، ترک سیگار</text>
+
+            <rect x="310" y="50" width="180" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="400" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">پیشگیری سطح ۲</text>
+            <text x="400" y="92" text-anchor="middle" font-size="11" fill="#b45309">غربالگری (ماموگرافی)</text>
+
+            <rect x="90" y="50" width="180" height="52" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="180" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9f1239">پیشگیری سطح ۳</text>
+            <text x="180" y="92" text-anchor="middle" font-size="11" fill="#be123c">درمان و توانبخشی</text>
+            <text x="380" y="195" text-anchor="middle" font-size="11.5" fill="#64748b">جهت پیشرفت زمان از راست به چپ ←</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ch1-4',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶ کتاب)',
+        shortNum: '۱-۴',
+        title: 'رویکرد اپیدمیولوژیک و مطالعه فلوراید (کینگستون و نیوبرگ)',
+        pages: 'صفحه ۲۴ تا ۲۶ کتاب',
+        bookHtml: `
+          <p><strong>استدلال دومرحله‌ای اپیدمیولوژی:</strong> متخصص اپیدمیولوژی برای کشف علت بیماری دو مرحله را طی می‌کند: ۱) تعیین این‌که آیا بین مواجهه با یک عامل معین و بروز بیماری <strong>ارتباطی (همراهی)</strong> وجود دارد یا خیر؟ ۲) اگر ارتباط واقعی وجود داشت، آیا این ارتباط <strong>علتی (سببی)</strong> است یا خیر؟ (همه روابط لزوماً علت و معلولی نیستند).</p>
+          <p><strong>شروع با داده‌های توصیفی:</strong> مثلاً در نقشه گنوره ایالات متحده در سال ۲۰۱۵ (میزان کلی ۱۲۲.۷ در ۱۰۰,۰۰۰ نفر)، تفاوت‌های جغرافیایی چشمگیری دیده می‌شود. اولین سؤال همیشه این است: <em>«آیا این تفاوت‌ها واقعی هستند؟»</em> (آیا کیفیت داده‌ها یکسان است؟) و اگر واقعی بود، چرا رخ داده‌اند؟</p>
+          <p><strong>مطالعه کلاسیک فلوراید و پوسیدگی دندان:</strong> مشاهده شده بود در جوامعی که سطح طبیعی فلوراید آب بالاتر است، پوسیدگی دندان کمتر است. برای آزمایش این فرضیه، دو شهر مشابه در شمال ایالت نیویورک یعنی <strong>کینگستون</strong> و <strong>نیوبرگ</strong> انتخاب شدند و از شاخص <strong>DMF</strong> (دندان‌های پوسیده، افتاده و پرشده) استفاده شد. در ابتدا هر دو شهر شاخص مشابهی داشتند. سپس به آب شهر نیوبرگ فلوراید اضافه شد و پس از ۱۰ سال، شاخص DMF در نیوبرگ کاهش چشمگیری یافت، در حالی که در کینگستون تغییری نکرد.</p>
+          <p><strong>تأیید بیشتر در آنتیگو (ویسکانسین):</strong> در شهر آنتیگو ابتدا فلوراید به آب اضافه شده بود و سپس طی یک همه‌پرسی در سال ۱۹۶۰ قطع شد. بررسی سال ۱۹۶۶ نشان داد پس از قطع فلوراید، شاخص DMF دوباره افزایش یافت؛ این مدرک محکمی برای نقش پیشگیرانه فلوراید بود.</p>
+        `,
+        tutorHtml: `
+          <p>داستان فلوراید نمونه‌ی کامل روش علمی در اپیدمیولوژی است: ابتدا یک <strong>مشاهده توصیفی</strong> (فلوراید بیشتر = پوسیدگی کمتر)، سپس یک <strong>کارآزمایی جامعه‌نگر</strong> (اضافه کردن فلوراید در نیوبرگ و مقایسه با کینگستون) و در نهایت یک <strong>آزمایش طبیعی معکوس</strong> (قطع فلوراید در آنتیگو و بازگشت پوسیدگی).</p>
+          <div class="exam-tip">
+            <strong>نکته امتحانی:</strong> شاخص <strong>DMF</strong> مخفف Decayed (پوسیده)، Missing (افتاده) و Filled (پرشده) است. همچنین به یاد داشته باشید که در مواجهه با تفاوت آمار دو منطقه، <em>اولین سؤال</em> بررسی واقعی بودن تفاوت و اعتبار داده‌هاست.
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۱-۴: کاهش شاخص DMF پس از ۱۰ سال فلوریداسیون در نیوبرگ در برابر کینگستون',
+        diagramSvg: `
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="250" fill="#f8fafc" rx="12"/>
+            <text x="380" y="28" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e293b">مقایسه شاخص DMF (دندان پوسیده/افتاده/پرشده در هر ۱۰۰ کودک)</text>
+            <!-- نمودار چپ: کینگستون و نیوبرگ -->
+            <text x="540" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">پس از ۱۰ سال (کینگستون vs نیوبرگ)</text>
+            <line x1="400" y1="200" x2="700" y2="200" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- گروه ۶-۹ -->
+            <rect x="645" y="170" width="20" height="30" fill="#94a3b8"/><rect x="622" y="188" width="20" height="12" fill="#4f46e5"/>
+            <text x="644" y="218" text-anchor="middle" font-size="10.5" fill="#475569">۶-۹ سال</text>
+            <!-- گروه ۱۰-۱۲ -->
+            <rect x="570" y="135" width="20" height="65" fill="#94a3b8"/><rect x="547" y="168" width="20" height="32" fill="#4f46e5"/>
+            <text x="569" y="218" text-anchor="middle" font-size="10.5" fill="#475569">۱۰-۱۲ سال</text>
+            <!-- گروه ۱۳-۱۴ -->
+            <rect x="495" y="95" width="20" height="105" fill="#94a3b8"/><rect x="472" y="142" width="20" height="58" fill="#4f46e5"/>
+            <text x="494" y="218" text-anchor="middle" font-size="10.5" fill="#475569">۱۳-۱۴ سال</text>
+            <!-- گروه ۱۵-۱۶ -->
+            <rect x="420" y="68" width="20" height="132" fill="#94a3b8"/><rect x="397" y="112" width="20" height="88" fill="#4f46e5"/>
+            <text x="419" y="218" text-anchor="middle" font-size="10.5" fill="#475569">۱۵-۱۶ سال</text>
+            <!-- راهنما راست -->
+            <rect x="630" y="230" width="12" height="12" fill="#94a3b8"/><text x="624" y="240" text-anchor="end" font-size="10.5" fill="#475569">کینگستون (بدون فلوراید)</text>
+            <rect x="490" y="230" width="12" height="12" fill="#4f46e5"/><text x="484" y="240" text-anchor="end" font-size="10.5" fill="#475569">نیوبرگ (دارای فلوراید)</text>
+
+            <line x1="360" y1="50" x2="360" y2="235" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+            <!-- نمودار راست: آنتیگو -->
+            <text x="180" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">اثر قطع فلوراید در آنتیگو</text>
+            <line x1="40" y1="200" x2="320" y2="200" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="250" y="175" width="22" height="25" fill="#10b981"/><rect x="225" y="135" width="22" height="65" fill="#f43f5e"/>
+            <text x="248" y="218" text-anchor="middle" font-size="10.5" fill="#475569">کلاس دوم</text>
+            <rect x="165" y="140" width="22" height="60" fill="#10b981"/><rect x="140" y="105" width="22" height="95" fill="#f43f5e"/>
+            <text x="163" y="218" text-anchor="middle" font-size="10.5" fill="#475569">کلاس سوم</text>
+            <rect x="80" y="125" width="22" height="75" fill="#10b981"/><rect x="55" y="65" width="22" height="135" fill="#f43f5e"/>
+            <text x="78" y="218" text-anchor="middle" font-size="10.5" fill="#475569">کلاس چهارم</text>
+            <rect x="255" y="230" width="12" height="12" fill="#10b981"/><text x="249" y="240" text-anchor="end" font-size="10.5" fill="#475569">۱۹۶۰ (با فلوراید)</text>
+            <rect x="135" y="230" width="12" height="12" fill="#f43f5e"/><text x="129" y="240" text-anchor="end" font-size="10.5" fill="#475569">۱۹۶۶ (پس از قطع)</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ch1-5',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶ کتاب)',
+        shortNum: '۱-۵',
+        title: 'از مشاهده تا اقدام پیشگیرانه: سمل‌وایز، جنر و جان اسنو',
+        pages: 'صفحه ۲۶ تا ۳۳ کتاب',
+        bookHtml: `
+          <h4>۱. ایگناز سمل‌وایز و تب نفاسی (وین، ۱۸۴۶-۱۸۴۸)</h4>
+          <p>در بیمارستان مرکزی وین دو درمانگاه زایمان وجود داشت: درمانگاه اول (تحت نظر پزشکان و دانشجویان پزشکی) و درمانگاه دوم (تحت نظر ماماها). مرگ‌ومیر مادران بر اثر تب نفاسی در درمانگاه اول بیش از دو برابر درمانگاه دوم بود (۱۶٪ در برابر ۷٪). پزشکان صبح‌ها ابتدا کالبدشکافی می‌کردند و سپس بدون شستن دست‌ها به معاینه زنان باردار می‌رفتند، اما ماماها کالبدشکافی نمی‌کردند. پس از مرگ همکارش <em>یاکوب کولچکا</em> بر اثر بریدگی در کالبدشکافی با علائم مشابه تب نفاسی، سمل‌وایز شستشوی دقیق دست‌ها را اجباری کرد و مرگ‌ومیر درمانگاه اول از ۱۲.۲٪ به ۲.۴٪ سقوط کرد. با این حال به دلیل مقاومت پزشکان و بی‌سیاستی سمل‌وایز، سال‌ها طول کشید تا این اقدام پذیرفته شود.</p>
+          <h4>۲. ادوارد جنر و آبله (۱۷۹۶)</h4>
+          <p>پیش از جنر، روش خطرناک <em>مایه‌کوبی (Variolation)</em> با مایه خود آبله رایج بود. جنر مشاهده کرد زنان شیردوش که به بیماری خفیف <strong>آبله گاوی (Cowpox)</strong> مبتلا می‌شوند، در همه‌گیری‌های آبله مصون می‌مانند. او در سال ۱۷۹۶ مایه آبله گاوی را از دست دختر شیردوشی به نام <em>سارا نلمز</em> گرفت و به پسر ۸ ساله‌ای به نام <em>جیمز فیپس</em> تلقیح کرد (اصطلاح واکسیناسیون از Vacca به معنای گاو گرفته شده است). ۶ هفته بعد تلقیح آبله واقعی به کودک هیچ بیماری ایجاد نکرد. برنامه جهانی WHO از ۱۹۶۷ تا ۱۹۸۰ (به مدیریت دکتر هندرسن) منجر به <strong>ریشه‌کنی کامل آبله</strong> شد.</p>
+          <h4>۳. جان اسنو و وبا (لندن، ۱۸۵۴)</h4>
+          <p>در همه‌گیری وبا در لندن (حدود ۶۰۰ مرگ در یک هفته اطراف پمپ آب براد استریت)، <strong>ویلیام فار</strong> (رئیس ثبت احوال) به <em>نظریه میاسماتیک</em> (انتقال از طریق هوای فاسد در ارتفاع پایین) معتقد بود. اما <strong>جان اسنو</strong> معتقد بود وبا از طریق آب آلوده منتقل می‌شود. او با «اپیدمیولوژی چرم کفش» (خانه به خانه رفتن) مرگ‌ومیر را در دو شرکت آب مقایسه کرد: شرکت <em>ساوت‌وارک و واکس‌هال</em> (آب از بخش آلوده رود تیمز: <strong>۳۱۵ مرگ در ۱۰,۰۰۰ خانه</strong>) در برابر شرکت <em>لامبت</em> (بالادست تمیزتر تیمز: <strong>۳۸ مرگ در ۱۰,۰۰۰ خانه</strong>).</p>
+          <p><strong>درس مشترک و کلیدی:</strong> هر سه نفر <em>پیش از کشف میکروب عامل بیماری</em> موفق به پیشگیری شدند. بنابراین برای پیشگیری مؤثر، همیشه نیاز به شناخت کامل مکانیسم زیستی نیست (همان‌طور که با درمان استرپتوکوک می‌توان از تب روماتیسمی پیشگیری کرد، یا با ترک سیگار از ۷۵-۸۰٪ سرطان‌های ریه جلوگیری نمود؛ در زنان آمریکا از سال ۱۹۸۷ مرگ‌ومیر سرطان ریه از سرطان پستان پیشی گرفته است).</p>
+        `,
+        tutorHtml: `
+          <p>این سه داستان تاریخی قلب فصل ۱ هستند و تقریباً در تمام امتحانات اپیدمیولوژی از آن‌ها سؤال می‌آید. نقطه مشترک هر سه: <strong>تبدیل یک مشاهده دقیق اپیدمیولوژیک به یک اقدام پیشگیرانه نجات‌بخش، حتی قبل از کشف میکروب!</strong></p>
+          <ul>
+            <li><strong>سمل‌وایز:</strong> کشف انتقال عفونت بیمارستانی با دست پزشکان ← شستشوی دست (قبل از کشف استرپتوکوک).</li>
+            <li><strong>جنر:</strong> مشاهده مصونیت زنان شیردوش ← ابداع واکسیناسیون (قبل از کشف ویروس).</li>
+            <li><strong>جان اسنو:</strong> مقایسه دو شرکت آب (اپیدمیولوژی چرم کفش) ← اثبات انتقال آبی وبا (قبل از کشف ویبریو کلرا).</li>
+          </ul>
+          <div class="exam-tip">
+            <strong>نکته امتحانی:</strong> واژه <strong>«اپیدمیولوژی چرم کفش» (Shoe-leather epidemiology)</strong> مربوط به کار میدانی و خانه‌به‌خانه رفتن جان اسنو است. همچنین به یاد داشته باشید که در زنان آمریکا پس از سال <strong>۱۹۸۷</strong>، سرطان ریه از سرطان پستان به عنوان علت اول مرگ سرطانی پیشی گرفت.
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۱-۵: اثر مداخله سمل‌وایز در وین (راست) و مقایسه شرکت‌های آب جان اسنو در لندن (چپ)',
+        diagramSvg: `
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="250" fill="#f8fafc" rx="12"/>
+            <!-- راست: سمل‌وایز -->
+            <text x="550" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">مداخله شستشوی دست سمل‌وایز (وین)</text>
+            <line x1="400" y1="205" x2="710" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="400" y1="55" x2="400" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- خط پزشکان -->
+            <polyline points="420,140 460,72 500,130 540,145 580,108 615,125 650,188 690,184" fill="none" stroke="#e11d48" stroke-width="3"/>
+            <!-- خط ماماها -->
+            <polyline points="420,175 460,145 500,158 540,185 580,182 615,192 650,190 690,185" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <!-- فلش مداخله -->
+            <line x1="628" y1="70" x2="628" y2="178" stroke="#4f46e5" stroke-width="2" stroke-dasharray="3 3"/>
+            <text x="628" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f46e5">شروع شستشوی دست (۱۸۴۷)</text>
+            <text x="420" y="222" font-size="10" fill="#64748b">۱۸۴۱</text>
+            <text x="540" y="222" font-size="10" fill="#64748b">۱۸۴۵</text>
+            <text x="650" y="222" font-size="10" fill="#64748b">۱۸۴۸</text>
+            <text x="480" y="90" font-size="10.5" font-weight="700" fill="#e11d48">پزشکان (۱۶٪)</text>
+            <text x="530" y="178" font-size="10.5" font-weight="700" fill="#059669">ماماها</text>
+
+            <line x1="360" y1="30" x2="360" y2="230" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+            <!-- چپ: جان اسنو -->
+            <text x="180" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">مرگ وبا در ۱۰,۰۰۰ خانه (جان اسنو، ۱۸۵۴)</text>
+            <line x1="40" y1="205" x2="320" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="220" y="65" width="60" height="140" rx="6" fill="#e11d48"/>
+            <text x="250" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#e11d48">۳۱۵</text>
+            <text x="250" y="223" text-anchor="middle" font-size="10.5" fill="#334155">ساوت‌وارک</text>
+
+            <rect x="140" y="180" width="60" height="25" rx="6" fill="#64748b"/>
+            <text x="170" y="173" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">۵۶</text>
+            <text x="170" y="223" text-anchor="middle" font-size="10.5" fill="#334155">سایر مناطق</text>
+
+            <rect x="60" y="188" width="60" height="17" rx="6" fill="#10b981"/>
+            <text x="90" y="181" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">۳۸</text>
+            <text x="90" y="223" text-anchor="middle" font-size="10.5" fill="#334155">لامبت</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ch1-6',
+        chapter: 'فصل ۱: مقدمه (صفحه ۱۸ تا ۳۶ کتاب)',
+        shortNum: '۱-۶',
+        title: 'عوامل کاهش مرگ‌ومیر و یکپارچه‌سازی پیشگیری و درمان',
+        pages: 'صفحه ۳۳ تا ۳۶ کتاب',
+        bookHtml: `
+          <p><strong>کاهش میزان فراوانی بیماری را به چه مقوله‌ای نسبت دهیم؟</strong> در صد سال گذشته مرگ‌ومیر ناشی از دیفتری، سیاه‌سرفه، مخملک، سل و تب روماتیسمی به شدت کاهش یافته است. <strong>ادوارد کس (۱۹۷۱)</strong> با انتشار نمودارهایی نشان داد که در تمام این بیماری‌ها، <strong>بیشترین کاهش مرگ‌ومیر سال‌ها قبل از در دسترس قرار گرفتن هر نوع واکسن یا آنتی‌بیوتیک</strong> رخ داده است.</p>
+          <p>توجیه محتمل‌تر برای این کاهش چشمگیر، <strong>بهبود شرایط اجتماعی، آب آشامیدنی سالم‌تر، بهبود وضعیت مسکن و بهداشت و تغذیه</strong> بوده است (مقاله کس با عنوان «بیماری‌های عفونی و تغییر اجتماعی»). بنابراین نباید هر کاهشی در مرگ‌ومیر را به‌طور خودکار به مداخلات پزشکی نسبت داد.</p>
+          <p><strong>یکپارچه‌سازی پیشگیری و درمان:</strong> تصور عمومی مبنی بر تضاد بین پیشگیری و درمان، توهمی بیش نیست. هرگاه بیماری را درمان می‌کنیم، در واقع از مرگ، عوارض و ناتوانی (پیشگیری سطح دوم و سوم) جلوگیری می‌کنیم. دو مثال مهم در سال ۲۰۱۲ این پیوستار را نشان می‌دهد:</p>
+          <ul>
+            <li>تأیید داروی ضدویروسی <strong>ترووادا (Truvada)</strong> توسط FDA که قبلاً فقط برای درمان HIV بود، به عنوان داروی <em>پیشگیری قبل از مواجهه (PrEP)</em> در افراد پرخطر.</li>
+            <li>کارآزمایی بالینی داروی <strong>کرنزوماب</strong> برای پیشگیری از آلزایمر زودرس ژنتیکی در افراد سالم پرخطر در شهر مدلین کلمبیا.</li>
+          </ul>
+        `,
+        tutorHtml: `
+          <p>در پایان فصل ۱، کتاب دو پیام فکری بسیار مهم به شما می‌دهد:</p>
+          <ol>
+            <li><strong>پیام ادوارد کس:</strong> بهبود سطح زندگی، آب سالم و تغذیه سهم عظیمی در کاهش مرگ‌ومیر عفونی داشته و برای اثبات اثربخشی یک دارو یا واکسن، نگاه صرف به روند نزولی مرگ‌ومیر کافی نیست؛ بلکه مطالعات اپیدمیولوژیک دقیق لازم است.</li>
+            <li><strong>پیام یکپارچگی:</strong> مرز سنتی بین «پزشک درمانگر» و «متخصص پیشگیری» از بین رفته است؛ امروزه بسیاری از داروهای درمانی (مثل ترووادا در HIV) برای پیشگیری نیز به کار می‌روند.</li>
+          </ol>
+          <div class="exam-tip">
+            <strong>نکته امتحانی:</strong> اگر پرسیدند طبق مطالعه <strong>ادوارد کس (Kass)</strong> علت عمده کاهش مرگ‌ومیر سیاه‌سرفه، سل، دیفتری و تب روماتیسمی چه بود؟ پاسخ: <strong>بهبود شرایط اجتماعی، بهداشتی، مسکن و تغذیه (پیش از کشف واکسن و پنی‌سیلین)</strong>.
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۱-۶: الگوی ادوارد کس — افت شدید مرگ‌ومیر پیش از معرفی واکسن و آنتی‌بیوتیک',
+        diagramSvg: `
+          <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="220" fill="#f8fafc" rx="12"/>
+            <text x="380" y="28" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e293b">الگوی کاهش مرگ‌ومیر بیماری‌های عفونی (نمودار ادوارد کس)</text>
+            <line x1="80" y1="180" x2="680" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="80" y1="50" x2="80" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- منحنی نزولی -->
+            <path d="M 90,60 Q 220,75 340,125 T 660,174" fill="none" stroke="#4f46e5" stroke-width="3.5"/>
+            <!-- ناحیه بهبود شرایط اجتماعی -->
+            <rect x="95" y="135" width="320" height="36" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+            <text x="255" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">بیشترین افت: بهبود تغذیه، مسکن و آب سالم</text>
+            <!-- خط ورود واکسن و آنتی‌بیوتیک -->
+            <line x1="480" y1="65" x2="480" y2="180" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="480" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">ورود واکسن / آنتی‌بیوتیک</text>
+            <text x="90" y="198" font-size="11" fill="#64748b">۱۸۶۰</text>
+            <text x="280" y="198" font-size="11" fill="#64748b">۱۹۰۰</text>
+            <text x="480" y="198" font-size="11" fill="#64748b">۱۹۴۰</text>
+            <text x="650" y="198" font-size="11" fill="#64748b">۱۹۵۵</text>
+          </svg>
+        `
+      },
+
+      // ==================== فصل ۲ ====================
+      {
+        id: 'ch2-1',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹ کتاب)',
+        shortNum: '۲-۱',
+        title: 'مثلث اپیدمیولوژیک و شیوه‌های انتقال بیماری',
+        pages: 'صفحه ۳۷ تا ۳۹ کتاب',
+        bookHtml: `
+          <p><strong>مثلث اپیدمیولوژیک:</strong> بیماری‌های انسان از هیچ به وجود نمی‌آیند، بلکه حاصل تعامل میان سه رکن هستند: <strong>میزبان (Host)</strong>، <strong>عامل (Agent)</strong> و <strong>محیط (Environment)</strong>. در بسیاری از بیماری‌ها یک <strong>ناقل (Vector)</strong> مثل پشه یا کنه گوزن نیز در مرکز این تعامل نقش دارد. برای وقوع بیماری، میزبان باید مستعد و آسیب‌پذیر باشد.</p>
+          <p><strong>دسته‌بندی عوامل:</strong> عوامل بیماری‌زا شامل عوامل <em>زیستی</em> (باکتری، ویروس)، <em>شیمیایی</em> (فلزات سنگین، الکل، دخانیات)، <em>فیزیکی</em> (پرتوها، تروما) و <em>تغذیه‌ای</em> (کمبود یا مازاد) هستند. مفاهیم این فصل حتی برای بیماری‌های غیرعفونی (مثل سرطان ریه ناشی از استنشاق دود سیگار دیگران) نیز کاربرد دارد.</p>
+          <h4>شیوه‌های انتقال بیماری (کادر ۱-۲):</h4>
+          <ol>
+            <li><strong>انتقال مستقیم:</strong> تماس فرد به فرد (مثل بیماری‌های مقاربتی یا قطرات تنفسی مستقیم).</li>
+            <li><strong>انتقال غیرمستقیم:</strong>
+              <ul>
+                <li><em>از طریق ابزار مشترک (Common vehicle):</em> مثل آب یا غذای آلوده؛ که می‌تواند به صورت <strong>مواجهه منفرد</strong>، <strong>مواجهه‌های متعدد</strong> یا <strong>مواجهه مداوم</strong> باشد.</li>
+                <li><em>از طریق ناقل (Vector):</em> مثل پشه یا کنه.</li>
+              </ul>
+            </li>
+          </ol>
+          <p><strong>سرعت انتشار و درگاه‌های ورود:</strong> به گفته <em>میمز (Mims)</em>، فرد مبتلا به آنفلوانزا یا سرماخوردگی تنها با یک ساعت حضور در اتاق شلوغ (پراکنده شدن قطرات عطسه) می‌تواند تعداد زیادی را آلوده کند، در حالی که انتقال عفونت مقاربتی در چنین مقیاسی بسیار دشوارتر است. سطوح بدن شامل دستگاه گوارش، تنفسی، ادراری-تناسلی، پوست (خراش و جراحت) و ملتحمه چشم درگاه‌های اصلی ورود عوامل عفونی و سموم محیطی هستند.</p>
+        `,
+        tutorHtml: `
+          <p><strong>مثلث اپیدمیولوژیک</strong> ساده‌ترین و کاربردی‌ترین مدل برای درک علت بیماری است. هر وقت یکی از اضلاع مثلث را قطع کنیم (مثلاً میزبان را واکسینه کنیم، محیط را بهداشتی کنیم یا ناقل را از بین ببریم)، زنجیره بیماری قطع می‌شود.</p>
+          <div class="exam-tip">
+            <strong>نکته امتحانی:</strong> در تقسیم‌بندی شیوه‌های انتقال، «ابزار مشترک» (مثل آب یا غذای آلوده) جزو <strong>انتقال غیرمستقیم</strong> است و خود به سه حالت منفرد، متعدد و مداوم تقسیم می‌شود.
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۲-۱: مثلث اپیدمیولوژیک بیماری (تعامل میزبان، عامل، محیط و ناقل)',
+        diagramSvg: `
+          <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="270" fill="#f8fafc" rx="12"/>
+            <!-- مثلث -->
+            <polygon points="380,45 160,225 600,225" fill="none" stroke="#6366f1" stroke-width="3"/>
+            <!-- خطوط به ناقل -->
+            <line x1="380" y1="68" x2="380" y2="145" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="190" y1="215" x2="340" y2="168" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="570" y1="215" x2="420" y2="168" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+            <!-- میزبان -->
+            <rect x="305" y="22" width="150" height="44" rx="10" fill="#4f46e5"/>
+            <text x="380" y="49" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">میزبان (Host)</text>
+            <!-- ناقل -->
+            <rect x="315" y="142" width="130" height="40" rx="10" fill="#f59e0b"/>
+            <text x="380" y="167" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">ناقل (Vector)</text>
+            <!-- عامل -->
+            <rect x="515" y="205" width="170" height="44" rx="10" fill="#e11d48"/>
+            <text x="600" y="232" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">عامل (Agent)</text>
+            <!-- محیط -->
+            <rect x="75" y="205" width="170" height="44" rx="10" fill="#059669"/>
+            <text x="160" y="232" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">محیط (Environment)</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ch2-2',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹ کتاب)',
+        shortNum: '۲-۲',
+        title: 'طیف شدت بیماری، مفهوم کوه یخ و حالت حامل',
+        pages: 'صفحه ۳۹ تا ۴۱ کتاب',
+        bookHtml: `
+          <p><strong>مفهوم کوه یخ (Iceberg Concept):</strong> همان‌طور که بخش اعظم کوه یخ زیر آب پنهان است و تنها نوک آن دیده می‌شود، در بسیاری از بیماری‌ها نیز تنها موارد <strong>بالینی آشکار</strong> به سادگی دیده می‌شوند؛ در حالی که بخش بزرگی از عفونت‌ها به صورت <strong>تحت‌بالینی (بدون علامت)</strong> رخ می‌دهند اما همچنان قادر به انتقال بیماری هستند (مثل فلج اطفال پیش از واکسیناسیون، یا بیماری مزمن کلیوی در بیماری‌های غیرواگیر).</p>
+          <p><strong>طیف شدت بیماری در سه کلاس:</strong> کلاس A (مثل <em>سل</em>: بیشتر موارد غیرآشکار)، کلاس B (مثل <em>سرخک</em>: بیشتر موارد بالینی متوسط و مرگ کم)، کلاس C (مثل <em>هاری</em>: تقریباً بدون مورد غیرآشکار و در صورت عدم درمان کشنده).</p>
+          <h4>انواع بیماری غیربالینی (غیرآشکار):</h4>
+          <ol>
+            <li><strong>بیماری پیش‌بالینی (Preclinical):</strong> هنوز از نظر بالینی آشکار نشده ولی در حال پیشرفت به سمت بیماری بالینی است.</li>
+            <li><strong>بیماری تحت‌بالینی (Subclinical):</strong> آشکار نیست و به سمت آشکار شدن بالینی نیز پیش نمی‌رود (معمولاً با سرولوژی یا کشت تشخیص داده می‌شود).</li>
+            <li><strong>بیماری دیرپا یا مزمن (Persistent/Chronic):</strong> فرد نمی‌تواند از شر عفونت خلاص شود و بیماری سال‌ها یا تا آخر عمر می‌ماند (مثال سندرم متعاقب پولیو در بزرگسالی).</li>
+            <li><strong>بیماری نهفته (Latent):</strong> هیچ‌گونه تکثیر فعال عامل بیماری‌زا رخ نمی‌دهد و فقط پیام ژنتیکی (پروویروس) در هسته سلول وجود دارد، نه ارگانیسم زنده.</li>
+          </ol>
+          <p><strong>حالت حامل (Carrier):</strong> فرد حامل ارگانیسم است ولی شواهد بالینی یا پاسخ آنتی‌بادی ندارد؛ با این حال می‌تواند بیماری را به دیگران منتقل کند. مشهورترین نمونه، <strong>«تیفوئید ماری»</strong> (آشپز نیویورکی حامل سالمونلا تیفی) بود که عامل حداقل ۱۰ همه‌گیری، ۵۱ مورد بیماری و ۳ مرگ شد.</p>
+        `,
+        tutorHtml: `
+          <p>فرق بین ۴ نوع بیماری غیربالینی یکی از <strong>پرتکرارترین سؤالات امتحانی</strong> فصل دوم است. این کلیدواژه‌ها را به خاطر بسپارید:</p>
+          <ul>
+            <li><strong>پیش‌بالینی:</strong> الان بی‌علامت است، ولی <em>قرار است</em> علامت‌دار شود.</li>
+            <li><strong>تحت‌بالینی:</strong> بی‌علامت است و <em>هرگز</em> علامت‌دار نمی‌شود (فقط با آزمایش آنتی‌بادی/کشت مشخص می‌شود).</li>
+            <li><strong>نهفته (Latent):</strong> تکثیر فعال وجود ندارد؛ فقط DNA/پروویروس خوابیده است.</li>
+            <li><strong>حامل (Carrier):</strong> نه علامت دارد و نه حتی پاسخ سرولوژیک (آنتی‌بادی)، ولی بیماری را پخش می‌کند (تیفوئید ماری).</li>
+          </ul>
+        `,
+        diagramCaption: 'شکل آموزشی ۲-۲: مفهوم کوه یخ بیماری (بخش آشکار بالای آب در برابر بخش پنهان زیر آب)',
+        diagramSvg: `
+          <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="270" fill="#e0f2fe" rx="12"/>
+            <!-- سطح آب -->
+            <rect x="0" y="135" width="760" height="135" fill="#0284c7" opacity="0.18"/>
+            <line x1="0" y1="135" x2="760" y2="135" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="8 4"/>
+            <text x="690" y="128" font-size="11.5" font-weight="700" fill="#0369a1">سطح دید بالینی</text>
+            <!-- کوه یخ -->
+            <polygon points="380,25 290,135 470,135" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+            <polygon points="290,135 470,135 550,248 210,248" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+            <!-- خطوط تقسیم‌بندی -->
+            <line x1="348" y1="65" x2="412" y2="65" stroke="#94a3b8" stroke-dasharray="3 2"/>
+            <line x1="318" y1="100" x2="442" y2="100" stroke="#94a3b8" stroke-dasharray="3 2"/>
+            <line x1="250" y1="192" x2="510" y2="192" stroke="#0369a1" stroke-dasharray="3 2"/>
+            <!-- متن‌های روی کوه -->
+            <text x="380" y="55" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">مرگ</text>
+            <text x="380" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">بیماری شدید و کلاسیک</text>
+            <text x="380" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">بیماری خفیف تا متوسط (بالینی)</text>
+            <text x="380" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0c4a6e">عفونت تحت‌بالینی (بدون علامت)</text>
+            <text x="380" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">مواجهه بدون عفونت / حاملین پنهان</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ch2-3',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹ کتاب)',
+        shortNum: '۲-۳',
+        title: 'آندمیک، اپیدمیک، پاندمیک و همه‌گیری با ابزار مشترک',
+        pages: 'صفحه ۴۱ تا ۴۴ کتاب',
+        bookHtml: `
+          <p><strong>سه اصطلاح پایه:</strong></p>
+          <ul>
+            <li><strong>آندمیک (Endemic):</strong> حضور دائمی و معمول (میزان بروز زمینه‌ای) یک بیماری در یک ناحیه جغرافیایی معین.</li>
+            <li><strong>اپیدمیک (Epidemic):</strong> وقوع گروهی از بیماری‌های مشابه در یک اجتماع که به وضوح <em>بیش از میزان مورد انتظار معمول</em> باشد و منشأ مشترک یا تکثیرشده‌ای داشته باشد.</li>
+            <li><strong>پاندمیک (Pandemic):</strong> اپیدمی در سطح جهانی (درگیری هم‌زمان کشورهای متعدد در سراسر جهان).</li>
+          </ul>
+          <p><strong>دو مثال سیاست‌گذاری سلامت:</strong> ۱) کارآزمایی‌های ۲۰۰۶ نشان دادند اصلاح کامل کم‌خونی بیماران کلیوی با دوز بالای اریتروپوئیتین (هموگلوبین بالای ۱۲) خطر مرگ و عوارض قلبی را افزایش می‌دهد که منجر به هشدار شدید FDA در سال ۲۰۰۷ شد. ۲) پژوهش آزمایشگاهی روی جهش ویروس <strong>H5N1</strong> (آنفلوانزای پرندگان) در هلند و آمریکا در سال ۲۰۱۱، بحث مهمی درباره امنیت زیستی و آزادی علمی ایجاد کرد.</p>
+          <p><strong>ویژگی‌های همه‌گیری با ابزار مشترک و مواجهه منفرد (مثل یک وعده غذای آلوده):</strong></p>
+          <ol>
+            <li><strong>انفجاری بودن:</strong> افزایش ناگهانی و سریع تعداد موارد (حتی در غیرعفونی‌ها مثل لوکمی پس از بمب اتم هیروشیما).</li>
+            <li><strong>محدود بودن به افراد دارای مواجهه مشترک:</strong> بیماری در افرادی که مواجهه نداشته‌اند دیده نمی‌شود.</li>
+            <li><strong>ندرت موارد ثانویه:</strong> انتقال به افرادی که غذا را نخورده‌اند و فقط با بیمار تماس داشته‌اند نادر است.</li>
+          </ol>
+          <p>در آمریکا علت اصلی بیماری‌های منتقله از غذا <strong>نوروویروس</strong> است (همه‌گیری‌های کشتی‌های تفریحی و مدرسه استان جیانگ‌سو چین در دسامبر ۲۰۱۴ که دو موج داشت و با تعطیلی موقت مدرسه مهار شد).</p>
+        `,
+        tutorHtml: `
+          <p>برای تشخیص سریع همه‌گیری تک‌منبعی (ابزار مشترک + مواجهه منفرد)، همیشه دنبال این ۳ کلیدواژه بگردید: <strong>۱) انفجاری، ۲) محدود به مواجهه‌یافتگان، ۳) موارد ثانویه نادر</strong>.</p>
+          <div class="exam-tip">
+            <strong>نکته امتحانی:</strong> اگر در سؤال پرسیدند «آندمیک به چه معناست؟» (سؤال ۱ مروری فصل ۲)، پاسخ دقیق این است: <strong>«دائماً در جمعیت‌های انسانی حضور دارد»</strong> (حضور زمینه‌ای و همیشگی).
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۲-۳: مقایسه الگوی زمانی بیماری آندمیک (پایدار) و اپیدمیک (جهش فراتر از انتظار)',
+        diagramSvg: `
+          <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="220" fill="#f8fafc" rx="12"/>
+            <line x1="70" y1="180" x2="700" y2="180" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="70" y1="30" x2="70" y2="180" stroke="#94a3b8" stroke-width="2"/>
+            <!-- خط سطح مورد انتظار -->
+            <line x1="70" y1="130" x2="700" y2="130" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="690" y="122" text-anchor="end" font-size="11" fill="#059669">سطح مورد انتظار (زمینه‌ای)</text>
+            <!-- منحنی آندمیک و اپیدمیک -->
+            <path d="M 80,155 Q 115,135 150,158 T 220,150 T 290,158 T 360,152 C 400,150 420,40 465,40 C 510,40 530,152 570,155 T 680,154" fill="none" stroke="#4f46e5" stroke-width="3.5"/>
+            <text x="210" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">آندمیک (Endemic)</text>
+            <text x="465" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="#e11d48">اپیدمیک (Epidemic)</text>
+            <text x="380" y="204" text-anchor="middle" font-size="12" fill="#475569">زمان →</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ch2-4',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹ کتاب)',
+        shortNum: '۲-۴',
+        title: 'ایمنی، آسیب‌پذیری و ایمنی جمعی (Herd Immunity)',
+        pages: 'صفحه ۴۴ تا ۴۶ کتاب',
+        bookHtml: `
+          <p><strong>ایمنی و آسیب‌پذیری:</strong> وقوع همه‌گیری به توازن میان افراد ایمن و افراد آسیب‌پذیر بستگی دارد. هنگامی که یک جمعیت منزوی و آسیب‌پذیر ناگهان با بیماری مواجه شود، همه‌گیری شدیدی رخ می‌دهد (مثل مشاهده <em>پانوم</em> از همه‌گیری سرخک در جزایر فارو، یا گلودرد استرپتوکوکی در سربازان جدید پایگاه دریایی دریاچه‌های پنجگانه).</p>
+          <p><strong>ایمنی جمعی (Herd Immunity):</strong> مقاومت گروهی در مقابل حمله بیماری زمانی که درصد زیادی از اعضای گروه ایمن باشند. در این حالت احتمال برخورد فرد مبتلا با فرد آسیب‌پذیر بسیار کم می‌شود و کل جمعیت (حتی افراد واکسینه‌نشده) محافظت می‌شوند. بنابراین برای کنترل بیماری، واکسیناسیون ۱۰۰٪ همیشه ضروری نیست (مثلاً برای سرخک حدود <strong>۹۴٪</strong> ایمنی لازم است؛ کاهش واکسیناسیون باعث همه‌گیری سرخک پارک دیزنی کالیفرنیا شد).</p>
+          <h4>شرایط لازم برای اثربخشی ایمنی جمعی:</h4>
+          <ol>
+            <li>میزبان عامل بیماری‌زا محدود به <strong>یک گونه منفرد</strong> باشد (مخزن غیرانسانی در بیرون وجود نداشته باشد).</li>
+            <li>انتقال نسبتاً مستقیم از فردی به فرد دیگر باشد.</li>
+            <li>عفونت یا واکسن <strong>ایمنی کامل</strong> ایجاد کند (نه ناقص و نسبی).</li>
+            <li>جمعیت دارای <strong>اختلاط تصادفی (Random mixing)</strong> باشد.</li>
+          </ol>
+          <p><strong>پولیو و ایمنی جمعی (OPV در برابر IPV):</strong> واکسن خوراکی پولیو (OPV) علاوه بر ایمن‌سازی فرد، ویروس واکسن را به اطرافیان منتقل کرده و <em>ایمنی ثانویه</em> ایجاد می‌کند. اما حتی واکسن غیرفعال پولیو (IPV) که ایمنی ثانویه ایجاد نمی‌کند نیز در سال‌های ۱۹۵۸ تا ۱۹۶۱ در آمریکا با قطع زنجیره انتقال، <strong>ایمنی جمعی</strong> ایجاد کرد و موارد مشاهده‌شده بسیار کمتر از موارد مورد انتظار شد.</p>
+        `,
+        tutorHtml: `
+          <p>ایمنی جمعی مثل یک «سپر گروهی» است: وقتی ۹۴٪ آدم‌ها در برابر سرخک واکسینه باشند، ویروس مثل جرقه‌ای است که وسط چوب‌های خیس می‌افتد و نمی‌تواند به آن ۶٪ چوب خشک (افراد واکسینه‌نشده) برسد.</p>
+          <div class="exam-tip">
+            <strong>نکته امتحانی مهم:</strong> چرا در بیماری مثل <strong>کزاز</strong> ایمنی جمعی معنا ندارد؟ چون مخزن آن در خاک است (انتقال فرد به فرد نیست). همچنین به یاد داشته باشید که <strong>هر دو واکسن OPV و IPV</strong> قادر به ایجاد ایمنی جمعی هستند!
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۲-۴: اثر ایمنی جمعی واکسن IPV در کاهش موارد فلج اطفال آمریکا (۱۹۵۸ تا ۱۹۶۱)',
+        diagramSvg: `
+          <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="230" fill="#f8fafc" rx="12"/>
+            <text x="380" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">تأثیر ایمنی جمعی در کاهش موارد فلج اطفال (آمریکا ۱۹۵۸-۱۹۶۱)</text>
+            <line x1="110" y1="185" x2="660" y2="185" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="110" y1="50" x2="110" y2="185" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- ناحیه هاشور کاهش یافته -->
+            <polygon points="140,68 310,85 480,105 630,108 630,175 480,162 310,115 140,145" fill="#4f46e5" opacity="0.16"/>
+            <!-- خط مورد انتظار -->
+            <polyline points="140,68 310,85 480,105 630,108" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 3"/>
+            <!-- خط مشاهده شده -->
+            <polyline points="140,145 310,115 480,162 630,175" fill="none" stroke="#4f46e5" stroke-width="3.5"/>
+            <text x="480" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">موارد مورد انتظار (بدون ایمنی جمعی)</text>
+            <text x="495" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#4f46e5">کاهش ناشی از ایمنی جمعی</text>
+            <text x="270" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">موارد مشاهده‌شده واقعی</text>
+            <text x="140" y="205" text-anchor="middle" font-size="11" fill="#64748b">۱۹۵۸</text>
+            <text x="310" y="205" text-anchor="middle" font-size="11" fill="#64748b">۱۹۵۹</text>
+            <text x="480" y="205" text-anchor="middle" font-size="11" fill="#64748b">۱۹۶۰</text>
+            <text x="630" y="205" text-anchor="middle" font-size="11" fill="#64748b">۱۹۶۱</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ch2-5',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹ کتاب)',
+        shortNum: '۲-۵',
+        title: 'دوره کمون، قرنطینه و منحنی اپیدمیک',
+        pages: 'صفحه ۴۶ تا ۵۰ کتاب',
+        bookHtml: `
+          <p><strong>دوره کمون (Incubation Period):</strong> فاصله زمانی میان ورود عفونت به بدن تا شروع علائم بالینی بیماری. طول آن به سرعت تکثیر ارگانیسم، محل تکثیر در بدن و مقدار (دوز) عامل ورودی بستگی دارد (دوز بالاتر معمولاً دوره کمون کوتاه‌تری دارد). در بیماری‌های غیرعفونی به این دوره <strong>دوره نهفتگی (Latency period)</strong> می‌گویند (مثل مزوتلیوما ۲۰ تا ۳۰ سال پس از مواجهه با آزبست).</p>
+          <p><strong>تاریخچه قرنطینه:</strong> در دوران مرگ سیاه (طاعون)، در سال ۱۳۷۷ در بندر راگوسا ایتالیا مسافران کشتی‌ها ابتدا ۳۰ روز و سپس <strong>۴۰ روز (Quarante giorni)</strong> ایزوله شدند؛ واژه قرنطینه از همین‌جا آمده است. در بیماری‌هایی مثل آبله‌مرغان که فرد در دوره کمون هم مسری است، جداسازی پس از ظهور علائم کارایی کمی دارد؛ اما در <strong>MERS-CoV</strong> (دوره کمون ۵-۶ روز، منشأ احتمالی شتر، کشندگی ۳۶٪)، کنترل عفونی شدید و ایزوله‌سازی در سال ۲۰۱۵ باعث مهار همه‌گیری کره جنوبی شد (نمودار چندمدی).</p>
+          <p><strong>منحنی اپیدمیک (Epidemic Curve):</strong> نمودار توزیع زمان‌های شروع بیماری. در همه‌گیری با ابزار مشترک و مواجهه منفرد (مثل همه‌گیری سالمونلا در کنفرانس پزشکی ویلز ۱۹۸۶ با اوج در ۱۶ ساعت اول)، منحنی اپیدمیک همان <strong>توزیع دوره‌های کمون</strong> است. اگر این منحنی چوله به راست به جای زمان، نسبت به <strong>لگاریتم زمان</strong> رسم شود، به یک <em>منحنی نرمال (نرمال لگاریتمی)</em> تبدیل می‌شود و تخمین میانه دوره کمون را آسان می‌کند.</p>
+          <p><strong>سه متغیر بحرانی در بررسی همه‌گیری:</strong> ۱) زمان مواجهه، ۲) زمان شروع بیماری، ۳) طول دوره کمون. با دانستن هر دو مورد، سومی قابل محاسبه است.</p>
+        `,
+        tutorHtml: `
+          <p>منحنی اپیدمیک یک ابزار تشخیصی فوق‌العاده است:</p>
+          <ul>
+            <li><strong>یک قله تیز و چوله به راست (تک‌مدی):</strong> نشانه همه‌گیری تک‌منبعی (ابزار مشترک + مواجهه منفرد) است.</li>
+            <li><strong>چند قله پشت‌سرهم (چندمدی / Multimodal):</strong> نشانه انتقال فرد به فرد است (مثل MERS-CoV).</li>
+          </ul>
+          <div class="exam-tip">
+            <strong>نکته امتحانی:</strong> منحنی اپیدمیک دو فایده اصلی دارد (سؤال ۴ مروری فصل ۲): ۱) تعیین نوع همه‌گیری (تک‌منبعی یا فردبه‌فرد) و ۲) تعیین میانه دوره کمون (به کمک تبدیل لگاریتمی).
+          </div>
+        `,
+        diagramCaption: 'شکل آموزشی ۲-۵: منحنی اپیدمیک نسبت به زمان (چوله به راست) و تبدیل آن به منحنی نرمال با لگاریتم زمان',
+        diagramSvg: `
+          <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn, Tahoma, sans-serif">
+            <rect width="760" height="220" fill="#f8fafc" rx="12"/>
+            <!-- نمودار راست: زمان -->
+            <text x="560" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">تعداد موارد برحسب زمان (چوله به راست)</text>
+            <line x1="410" y1="180" x2="710" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="410" y1="50" x2="410" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+            <path d="M 415,180 C 435,175 445,60 475,60 C 515,60 540,145 695,178" fill="#4f46e5" fill-opacity="0.12" stroke="#4f46e5" stroke-width="3"/>
+            <text x="560" y="202" text-anchor="middle" font-size="11.5" fill="#475569">زمان (Time)</text>
+
+            <!-- فلش تبدیل -->
+            <text x="380" y="115" text-anchor="middle" font-size="22" font-weight="800" fill="#059669">←</text>
+            <text x="380" y="135" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">Log(t)</text>
+
+            <!-- نمودار چپ: لگاریتم زمان -->
+            <text x="190" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">تعداد موارد برحسب لگاریتم زمان (نرمال)</text>
+            <line x1="45" y1="180" x2="335" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="45" y1="50" x2="45" y2="180" stroke="#94a3b8" stroke-width="1.5"/>
+            <path d="M 55,178 C 110,176 140,60 190,60 C 240,60 270,176 325,178" fill="#10b981" fill-opacity="0.14" stroke="#059669" stroke-width="3"/>
+            <line x1="190" y1="60" x2="190" y2="180" stroke="#059669" stroke-dasharray="4 3"/>
+            <text x="190" y="202" text-anchor="middle" font-size="11.5" fill="#475569">لگاریتم زمان (Log of time)</text>
+          </svg>
+        `
+      },
+      {
+        id: 'ch2-6',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹ کتاب)',
+        shortNum: '۲-۶',
+        title: 'میزان حمله، تحقیق همه‌گیری و جدول‌بندی متقاطع',
+        pages: 'صفحه ۵۰ تا ۵۸ کتاب',
+        bookHtml: `
+          <p><strong>میزان حمله (Attack Rate):</strong> تعداد افراد در معرض خطر که بیمار می‌شوند تقسیم بر کل تعداد افراد در معرض خطر. در همه‌گیری‌های غذایی، <em>میزان حمله مختص غذا</em> محاسبه می‌شود. فردی که در اثر مواجهه اولیه بیمار می‌شود <strong>مورد اولیه</strong> و فردی که از طریق تماس با مورد اولیه بیمار می‌شود <strong>مورد ثانویه</strong> است. <strong>میزان حمله ثانویه</strong> برای بررسی انتشار فردبه‌فرد (مثلاً در اعضای خانواده) و حتی در بیماری‌های غیرعفونی برای بررسی سهم ژنتیک و محیط کاربرد دارد.</p>
+          <p><strong>سه پرسش کلیدی در تحقیق همه‌گیری:</strong></p>
+          <ul>
+            <li><strong>چه کسی (Person):</strong> مثل بروز بالاتر گنوره در مردان، یا اوج سیاه‌سرفه در شیرخواران زیر ۶ ماه (بالاترین خطر مرگ) و افت ایمنی واکسن در نوجوانان ۵ تا ۱۰ سال پس از واکسیناسیون.</li>
+            <li><strong>چه هنگام (Time):</strong> الگوهای فصلی (اسهال در تابستان، بیماری‌های تنفسی در زمستان، اوج سالانه مننژیت آسپتیک) و روندهای طولانی‌مدت (کاهش AIDS از ۱۹۹۶).</li>
+            <li><strong>از کجا (Place):</strong> تجمع جغرافیایی بیماری لایم در شمال‌شرق آمریکا (مرتبط با کنه گوزن) یا انتشار ویروس نیل غربی (WNV) از ۱۹۹۹ نیویورک با اوج در سپتامبر و کشندگی تا ۱۴٪ در سالمندان.</li>
+          </ul>
+          <p><strong>جدول‌بندی متقاطع (Cross-tabulation):</strong> وقتی چند غذای مشکوک داریم، از جدول متقاطع استفاده می‌کنیم. در همه‌گیری گلودرد استرپتوکوکی زندان دید میامی (اوت ۱۹۷۴)، هم نوشابه و هم سالاد تخم‌مرغ میزان حمله بالایی داشتند. با تفکیک در جدول متقاطع مشخص شد که مصرف نوشابه تأثیری ندارد (۷۵.۶٪ در برابر ۸۰٪ و ۲۶.۴٪ در برابر ۲۵٪)، اما خوردن <strong>سالاد تخم‌مرغ</strong> در هر دو گروه میزان حمله را حدود ۳ برابر کرده است؛ پس مقصر اصلی سالاد تخم‌مرغ بود.</p>
+          <p><strong>نتیجه‌گیری فصل ۲:</strong> مرز میان بیماری‌های عفونی و مزمن کمرنگ شده است؛ مثلاً هپاتیت B در سرطان کبد، HPV در سرطان سرویکس و ویروس اپشتین‌بار (EBV) در لنفوم هوچکین نقش دارند.</p>
+        `,
+        tutorHtml: `
+          <p><strong>چطور جدول متقاطع را در ۱۰ ثانیه تحلیل کنیم؟</strong></p>
+          <ol>
+            <li><strong>مقایسه عمودی (ستون‌ها):</strong> مصرف غذای A را ثابت نگه دارید و ببینید آیا خوردن غذای B درصد بیماری را بالا می‌برد یا نه. در مثال میامی، تغییر نوشابه تقریباً هیچ اثری نداشت (۷۵.۶٪ vs ۸۰٪).</li>
+            <li><strong>مقایسه افقی (سطرها):</strong> مصرف غذای B را ثابت نگه دارید و اثر غذای A را ببینید. در مثال میامی، خوردن سالاد تخم‌مرغ هم در کسانی که نوشابه خوردند (۷۵.۶٪ vs ۲۶.۴٪) و هم در کسانی که نخوردند (۸۰٪ vs ۲۵٪) جهش بزرگی ایجاد کرد ← <strong>مقصر قطعی: سالاد تخم‌مرغ!</strong></li>
+          </ol>
+        `,
+        diagramCaption: 'جدول آموزشی ۲-۶: تحلیل متقاطع همه‌گیری زندان میامی (۱۹۷۴) — مقایسه سطری و ستونی',
+        diagramSvg: `
+          <div class="study-table-wrap" style="width:100%;">
+            <table class="study-table" style="text-align:center;">
+              <thead>
+                <tr>
+                  <th style="text-align:right;">وضعیت مصرف نوشابه</th>
+                  <th style="background:#fef2f2; color:#991b1b;">سالاد تخم‌مرغ خورده‌اند (میزان حمله)</th>
+                  <th style="background:#ecfdf5; color:#065f46;">سالاد تخم‌مرغ نخورده‌اند (میزان حمله)</th>
+                  <th>تفاوت افقی (اثر سالاد)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="text-align:right; font-weight:700;">نوشابه خورده‌اند</td>
+                  <td style="background:#fff1f2; font-weight:800; color:#be123c;">۷۵.۶٪ (۱۵۲ از ۲۰۱)</td>
+                  <td>۲۶.۴٪ (۱۹ از ۷۲)</td>
+                  <td style="color:#be123c; font-weight:700;">بسیار زیاد (+۴۹.۲٪)</td>
+                </tr>
+                <tr>
+                  <td style="text-align:right; font-weight:700;">نوشابه نخورده‌اند</td>
+                  <td style="background:#fff1f2; font-weight:800; color:#be123c;">۸۰.۰٪ (۱۲ از ۱۵)</td>
+                  <td>۲۵.۰٪ (۷ از ۲۸)</td>
+                  <td style="color:#be123c; font-weight:700;">بسیار زیاد (+۵۵.۰٪)</td>
+                </tr>
+                <tr>
+                  <td style="text-align:right; font-weight:700; color:#475569;">تفاوت عمودی (اثر نوشابه)</td>
+                  <td style="color:#059669; font-weight:700;">ناچیز (۷۵.۶٪ vs ۸۰٪)</td>
+                  <td style="color:#059669; font-weight:700;">ناچیز (۲۶.۴٪ vs ۲۵٪)</td>
+                  <td style="font-weight:800; color:#4f46e5;">مقصر: سالاد تخم‌مرغ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: 'ch2-7',
+        chapter: 'فصل ۲: پویش‌شناسی انتقال بیماری (صفحه ۳۷ تا ۵۹ کتاب)',
+        shortNum: 'آزمون',
+        title: 'آزمون تعاملی: پرسش‌های مروری فصل ۲',
+        pages: 'صفحه ۵۸ و ۵۹ کتاب',
+        isQuiz: true,
+        quizData: [
+          {
+            q: '۱. «آندمیک» (Endemic) به این معنا است که بیماری:',
+            options: [
+              'هم‌زمان تعداد زیادی از کشورها را درگیر می‌کند',
+              'الگوی فصلی از خود نشان می‌دهد',
+              'به وضوح بیشتر از مقدار مورد انتظار طبیعی رخ می‌دهد',
+              'دائماً در جمعیت‌های انسانی حضور دارد',
+              'در میان حیوانات شایع است'
+            ],
+            correct: 3,
+            explain: 'آندمیک به معنای حضور دائمی و میزان بروز زمینه‌ای معمول یک بیماری در یک منطقه جغرافیایی یا جمعیت مشخص است.'
+          },
+          {
+            q: '۲. بر اساس جداول صفحه ۵۸ و ۵۹ کتاب (۷۵ نفر هم سالاد تخم‌مرغ و هم ماهی تن خورده‌اند و ۶۰ نفر از آن‌ها بیمار شده‌اند)، میزان حمله گلودرد در افرادی که هر دو غذا را خورده‌اند چقدر است؟',
+            options: [
+              '۶۰/۷۵ (۸۰٪)',
+              '۷۰/۲۰۰ (۳۵٪)',
+              '۶۰/۱۳۵',
+              '۶۰/۲۷۵',
+              'هیچ‌کدام'
+            ],
+            correct: 0,
+            explain: 'در خانه مشترک «سالاد تخم‌مرغ خورده + ماهی تن خورده»، تعداد کل افراد در معرض خطر ۷۵ نفر و تعداد بیماران ۶۰ نفر است؛ پس میزان حمله برابر ۶۰/۷۵ یا ۸۰٪ است.'
+          },
+          {
+            q: '۳. بر اساس همان جداول (خوردن سالاد تخم‌مرغ: ۸۰٪ با تن و ۷۵٪ بدون تن؛ نخوردن سالاد تخم‌مرغ: ۳۵٪ با تن و ۳۰٪ بدون تن)، احتمال عفونت‌زایی کدام قلم غذایی بیشتر است؟',
+            options: [
+              'فقط ماهی تن',
+              'فقط سالاد تخم‌مرغ',
+              'نه ماهی تن و نه سالاد تخم‌مرغ',
+              'هم ماهی تن و هم سالاد تخم‌مرغ',
+              'بر اساس داده‌های ارائه‌شده نمی‌توان محاسبه کرد'
+            ],
+            correct: 1,
+            explain: 'در هر دو گروه مصرف‌کننده و غیرمصرف‌کننده ماهی تن، خوردن سالاد تخم‌مرغ میزان حمله را به شدت افزایش داده (۸۰٪ در برابر ۳۵٪ و ۷۵٪ در برابر ۳۰٪)، در حالی که ماهی تن تغییر ناچیزی (۵٪) ایجاد کرده است.'
+          },
+          {
+            q: '۴. در مطالعه همه‌گیری یک بیماری عفونی، ترسیم منحنی اپیدمیک از آن جهت مفید است که:',
+            options: [
+              'الف) به تعیین اینکه چه نوع همه‌گیری رخ داده (تک‌منبعی یا فردبه‌فرد) کمک می‌کند',
+              'ب) نشان می‌دهد که آیا ایمنی جمعی اتفاق افتاده است یا خیر',
+              'ج) به تعیین میانه دوره کمون کمک می‌کند',
+              'الف و ج',
+              'الف، ب و ج'
+            ],
+            correct: 3,
+            explain: 'منحنی اپیدمیک هم الگوی همه‌گیری (تک‌مدی در برابر چندمدی) را نشان می‌دهد و هم با رسم لگاریتمی به تخمین میانه دوره کمون کمک می‌کند.'
+          },
+          {
+            q: '۵. کدام یک از موارد زیر مشخصه یک همه‌گیری با ابزار مشترک و مواجهه منفرد محسوب می‌شود؟',
+            options: [
+              'موارد بیماری هم افرادی که مواجهه داشته‌اند و هم آن‌ها که مواجهه نداشته‌اند را شامل می‌شود',
+              'فراوان بودن موارد ثانویه',
+              'افزایش شدت با افزایش سن',
+              'انفجاری بودن',
+              'تمام موارد فوق'
+            ],
+            correct: 3,
+            explain: 'سه ویژگی همه‌گیری تک‌منبعی عبارت‌اند از: انفجاری بودن، محدود بودن به افراد دارای مواجهه مشترک، و نادر بودن موارد ثانویه.'
+          },
+          {
+            q: '۶. کدام یک از همه‌گیری‌های زیر را می‌توان یک «پاندمی» در نظر گرفت؟',
+            options: [
+              'ابولا',
+              'کروناویروس سندرم تنفسی خاورمیانه (MERS-CoV)',
+              'ویروس آنفلوانزای H1N1 (آنفلوانزای خوکی ۲۰۰۹)',
+              'سرخک',
+              'تمام موارد فوق'
+            ],
+            correct: 2,
+            explain: 'ویروس آنفلوانزای H1N1 در سال ۲۰۰۹ به سرعت در سراسر جهان گسترش یافت و توسط سازمان جهانی بهداشت به عنوان پاندمی اعلام شد.'
+          }
+        ]
+      }
+    ];
+
+    /* ==================== مدیریت وضعیت و LocalStorage ==================== */
+    const STORAGE_KEYS = {
+      THEME: 'gordis_theme',
+      FONT: 'gordis_font_size',
+      LAST_SEC: 'gordis_last_section',
+      HL_PREFIX: 'gordis_hl_',
+      NOTES_PREFIX: 'gordis_notes_'
+    };
+
+    const state = {
+      activeSectionId: localStorage.getItem(STORAGE_KEYS.LAST_SEC) || 'ch1-1',
+      viewMode: 'all', // 'all' | 'book' | 'tutor' | 'diagram'
+      fontSize: parseInt(localStorage.getItem(STORAGE_KEYS.FONT) || '16', 10),
+      searchQuery: '',
+      selectedRange: null
+    };
+
+    /* ==================== ارجاعات DOM ==================== */
+    const el = {
+      sidebar: document.getElementById('sidebar'),
+      notesPanel: document.getElementById('notes-panel'),
+      tocList: document.getElementById('toc-list'),
+      searchInput: document.getElementById('search-input'),
+      readerContainer: document.getElementById('reader-container'),
+      readerScroll: document.getElementById('reader-scroll'),
+      viewTabs: document.getElementById('view-tabs'),
+      noteInput: document.getElementById('note-input'),
+      notesList: document.getElementById('notes-list'),
+      hlPopover: document.getElementById('highlight-popover'),
+      toast: document.getElementById('toast')
+    };
+
+    /* ==================== ابزارهای کمکی ==================== */
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.toast.classList.remove('show'), 2500);
+    }
+
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--font-size-base', state.fontSize + 'px');
+      localStorage.setItem(STORAGE_KEYS.FONT, String(state.fontSize));
+    }
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    /* ==================== رندر فهرست فصل‌ها (Sidebar) ==================== */
+    function renderTOC() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const grouped = {};
+      BOOK_SECTIONS.forEach(sec => {
+        if (q && !sec.title.toLowerCase().includes(q) && !sec.chapter.toLowerCase().includes(q)) return;
+        if (!grouped[sec.chapter]) grouped[sec.chapter] = [];
+        grouped[sec.chapter].push(sec);
+      });
+
+      el.tocList.innerHTML = '';
+      const chapters = Object.keys(grouped);
+      if (!chapters.length) {
+        el.tocList.innerHTML = '<div style="padding:20px; text-align:center; font-size:12.5px; color:var(--text-muted);">موردی یافت نشد.</div>';
+        return;
+      }
+
+      chapters.forEach(chTitle => {
+        const grp = document.createElement('div');
+        grp.className = 'chapter-group';
+        grp.innerHTML = `<div class="chapter-header"><span>${chTitle}</span></div>`;
+        grouped[chTitle].forEach(sec => {
+          const btn = document.createElement('button');
+          btn.className = 'toc-item' + (sec.id === state.activeSectionId ? ' active' : '');
+          btn.innerHTML = `<span class="toc-badge">${sec.shortNum}</span><span>${sec.title}</span>`;
+          btn.addEventListener('click', () => {
+            state.activeSectionId = sec.id;
+            localStorage.setItem(STORAGE_KEYS.LAST_SEC, sec.id);
+            renderTOC();
+            renderSection();
+            renderNotes();
+            if (window.innerWidth <= 960) el.sidebar.classList.add('collapsed');
+          });
+          grp.appendChild(btn);
+        });
+        el.tocList.appendChild(grp);
+      });
+    }
+
+    /* ==================== رندر محتوای بخش فعال ==================== */
+    function renderSection() {
+      const idx = BOOK_SECTIONS.findIndex(s => s.id === state.activeSectionId);
+      const sec = BOOK_SECTIONS[idx] || BOOK_SECTIONS[0];
+      state.activeSectionId = sec.id;
+
+      el.readerScroll.scrollTop = 0;
+
+      // اگر بخش آزمون تعاملی باشد
+      if (sec.isQuiz) {
+        renderQuizSection(sec, idx);
+        return;
+      }
+
+      // بازیابی هایلایت‌های ذخیره‌شده برای متن کتاب و توضیح آموزشی
+      const savedBook = localStorage.getItem(STORAGE_KEYS.HL_PREFIX + sec.id + '_book');
+      const savedTutor = localStorage.getItem(STORAGE_KEYS.HL_PREFIX + sec.id + '_tutor');
+
+      const showBook = state.viewMode === 'all' || state.viewMode === 'book';
+      const showTutor = state.viewMode === 'all' || state.viewMode === 'tutor';
+      const showDiagram = state.viewMode === 'all' || state.viewMode === 'diagram';
+
+      let html = `
+        <div class="section-hero">
+          <div class="section-meta">${sec.chapter} • ${sec.pages}</div>
+          <h1 class="section-title">${sec.shortNum}. ${sec.title}</h1>
+        </div>
+      `;
+
+      if (showBook) {
+        html += `
+          <section class="content-card">
+            <div class="card-label">
+              <div class="card-label-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>متن ساختاریافته کتاب گوردیس</span>
+              </div>
+              <span style="font-size:11px; color:var(--text-muted);">${sec.pages}</span>
+            </div>
+            <div class="prose highlightable" data-hl-key="book">${savedBook || sec.bookHtml}</div>
+          </section>
+        `;
+      }
+
+      if (showTutor) {
+        html += `
+          <section class="content-card tutor-card">
+            <div class="card-label">
+              <div class="card-label-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span>توضیح مفهومی، خلاصه و نکات امتحانی</span>
+              </div>
+            </div>
+            <div class="prose highlightable" data-hl-key="tutor">${savedTutor || sec.tutorHtml}</div>
+          </section>
+        `;
+      }
+
+      if (showDiagram) {
+        html += `
+          <section class="content-card diagram-card">
+            <div class="card-label">
+              <div class="card-label-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>نمودار و تصویر آموزشی</span>
+              </div>
+            </div>
+            <div class="diagram-box">
+              ${sec.diagramSvg}
+              <div class="diagram-caption">${sec.diagramCaption}</div>
+            </div>
+          </section>
+        `;
+      }
+
+      html += buildFooterNav(idx);
+      el.readerContainer.innerHTML = html;
+      attachFooterNavEvents(idx);
+    }
+
+    function renderQuizSection(sec, idx) {
+      let html = `
+        <div class="section-hero">
+          <div class="section-meta">${sec.chapter} • ${sec.pages}</div>
+          <h1 class="section-title">${sec.title}</h1>
+        </div>
+        <div id="quiz-score-bar" class="content-card tutor-card" style="padding:14px 18px; display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:13.5px; font-weight:700;">برای هر سؤال روی گزینه مورد نظر کلیک کنید تا پاسخ تشریحی نمایش داده شود.</span>
+          <span id="quiz-score-text" style="font-size:13px; font-weight:800; color:var(--accent);">امتیاز: ۰ از ${sec.quizData.length}</span>
+        </div>
+      `;
+
+      sec.quizData.forEach((item, qIdx) => {
+        html += `
+          <div class="quiz-card" data-qidx="${qIdx}">
+            <div class="quiz-q">${item.q}</div>
+            <div class="quiz-options">
+              ${item.options.map((opt, oIdx) => `
+                <div class="quiz-opt" data-oidx="${oIdx}">${opt}</div>
+              `).join('')}
+            </div>
+            <div class="quiz-feedback" id="q-fb-${qIdx}"></div>
+          </div>
+        `;
+      });
+
+      html += buildFooterNav(idx);
+      el.readerContainer.innerHTML = html;
+      attachFooterNavEvents(idx);
+
+      // منطق تعاملی آزمون
+      const answered = {};
+      el.readerContainer.querySelectorAll('.quiz-card').forEach(card => {
+        const qIdx = parseInt(card.dataset.qidx, 10);
+        const item = sec.quizData[qIdx];
+        const opts = card.querySelectorAll('.quiz-opt');
+        const fb = card.querySelector('.quiz-feedback');
+
+        opts.forEach(optEl => {
+          optEl.addEventListener('click', () => {
+            if (answered[qIdx] !== undefined) return;
+            const chosen = parseInt(optEl.dataset.oidx, 10);
+            answered[qIdx] = (chosen === item.correct);
+
+            opts[item.correct].classList.add('correct');
+            if (chosen !== item.correct) {
+              optEl.classList.add('wrong');
+              fb.className = 'quiz-feedback show err';
+              fb.innerHTML = `<strong>پاسخ نادرست.</strong> ${item.explain}`;
+            } else {
+              fb.className = 'quiz-feedback show ok';
+              fb.innerHTML = `<strong>آفرین! پاسخ صحیح است.</strong> ${item.explain}`;
+            }
+
+            const score = Object.values(answered).filter(Boolean).length;
+            document.getElementById('quiz-score-text').textContent = `امتیاز: ${score} از ${sec.quizData.length}`;
+          });
+        });
+      });
+    }
+
+    function buildFooterNav(idx) {
+      const prev = BOOK_SECTIONS[idx - 1];
+      const next = BOOK_SECTIONS[idx + 1];
+      return `
+        <div class="section-nav-footer">
+          ${prev ? `<button id="btn-prev-sec" class="btn">→ قبلی: ${prev.shortNum}</button>` : '<div></div>'}
+          ${next ? `<button id="btn-next-sec" class="btn btn-primary">بعدی: ${next.shortNum} ←</button>` : '<div></div>'}
+        </div>
+      `;
+    }
+
+    function attachFooterNavEvents(idx) {
+      const btnPrev = document.getElementById('btn-prev-sec');
+      const btnNext = document.getElementById('btn-next-sec');
+      if (btnPrev) btnPrev.addEventListener('click', () => {
+        state.activeSectionId = BOOK_SECTIONS[idx - 1].id;
+        localStorage.setItem(STORAGE_KEYS.LAST_SEC, state.activeSectionId);
+        renderTOC(); renderSection(); renderNotes();
+      });
+      if (btnNext) btnNext.addEventListener('click', () => {
+        state.activeSectionId = BOOK_SECTIONS[idx + 1].id;
+        localStorage.setItem(STORAGE_KEYS.LAST_SEC, state.activeSectionId);
+        renderTOC(); renderSection(); renderNotes();
+      });
+    }
+
+    /* ==================== سیستم هایلایت تعاملی و ذخیره در LocalStorage ==================== */
+    function saveHighlightsForElement(containerEl) {
+      const key = containerEl.dataset.hlKey;
+      if (!key) return;
+      localStorage.setItem(STORAGE_KEYS.HL_PREFIX + state.activeSectionId + '_' + key, containerEl.innerHTML);
+    }
+
+    document.addEventListener('mouseup', () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+        el.hlPopover.style.display = 'none';
+        state.selectedRange = null;
+        return;
+      }
+
+      const range = sel.getRangeAt(0);
+      const container = range.commonAncestorContainer.nodeType === 1
+        ? range.commonAncestorContainer.closest('.highlightable')
+        : range.commonAncestorContainer.parentElement?.closest('.highlightable');
+
+      if (!container) {
+        el.hlPopover.style.display = 'none';
+        return;
+      }
+
+      state.selectedRange = range.cloneRange();
+      const rect = range.getBoundingClientRect();
+      el.hlPopover.style.left = (rect.left + rect.width / 2) + 'px';
+      el.hlPopover.style.top = (rect.top - 10) + 'px';
+      el.hlPopover.style.display = 'flex';
+    });
+
+    document.querySelectorAll('.hl-swatch').forEach(btn => {
+      btn.addEventListener('mousedown', (e) => e.preventDefault());
+      btn.addEventListener('click', () => {
+        if (!state.selectedRange) return;
+        const colorClass = btn.dataset.color;
+        const container = state.selectedRange.commonAncestorContainer.nodeType === 1
+          ? state.selectedRange.commonAncestorContainer.closest('.highlightable')
+          : state.selectedRange.commonAncestorContainer.parentElement?.closest('.highlightable');
+        if (!container) return;
+
+        try {
+          const mark = document.createElement('mark');
+          mark.className = colorClass;
+          const contents = state.selectedRange.extractContents();
+          mark.appendChild(contents);
+          state.selectedRange.insertNode(mark);
+          window.getSelection().removeAllRanges();
+          saveHighlightsForElement(container);
+          showToast('متن با موفقیت هایلایت و ذخیره شد.');
+        } catch (err) {
+          showToast('لطفاً متن را داخل یک پاراگراف انتخاب کنید.');
+        }
+        el.hlPopover.style.display = 'none';
+        state.selectedRange = null;
+      });
+    });
+
+    document.getElementById('btn-unhighlight').addEventListener('mousedown', (e) => e.preventDefault());
+    document.getElementById('btn-unhighlight').addEventListener('click', () => {
+      if (!state.selectedRange) return;
+      const node = state.selectedRange.commonAncestorContainer;
+      const mark = (node.nodeType === 1 ? node : node.parentElement)?.closest('mark');
+      const container = (node.nodeType === 1 ? node : node.parentElement)?.closest('.highlightable');
+      if (mark && container) {
+        const parent = mark.parentNode;
+        while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+        parent.removeChild(mark);
+        saveHighlightsForElement(container);
+        showToast('هایلایت حذف شد.');
+      }
+      window.getSelection().removeAllRanges();
+      el.hlPopover.style.display = 'none';
+      state.selectedRange = null;
+    });
+
+    document.getElementById('btn-clear-hl').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEYS.HL_PREFIX + state.activeSectionId + '_book');
+      localStorage.removeItem(STORAGE_KEYS.HL_PREFIX + state.activeSectionId + '_tutor');
+      renderSection();
+      showToast('تمام هایلایت‌های این بخش پاک شد.');
+    });
+
+    /* ==================== سیستم یادداشت‌های من (LocalStorage + خروجی) ==================== */
+    function getNotes(secId) {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.NOTES_PREFIX + secId) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveNotes(secId, notes) {
+      localStorage.setItem(STORAGE_KEYS.NOTES_PREFIX + secId, JSON.stringify(notes));
+    }
+
+    function renderNotes() {
+      const notes = getNotes(state.activeSectionId);
+      el.notesList.innerHTML = '';
+      if (!notes.length) {
+        el.notesList.innerHTML = '<div style="text-align:center; padding:24px 10px; font-size:12px; color:var(--text-muted);">هنوز یادداشتی برای این بخش ثبت نکرده‌اید.</div>';
+        return;
+      }
+
+      notes.forEach(note => {
+        const card = document.createElement('div');
+        card.className = 'note-item';
+        card.innerHTML = `
+          <div style="white-space:pre-wrap;">${note.text.replace(/</g, '&lt;')}</div>
+          <div class="note-item-footer">
+            <span>${note.date}</span>
+            <div class="note-actions">
+              <button data-del="${note.id}">حذف</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-del]').addEventListener('click', () => {
+          const updated = getNotes(state.activeSectionId).filter(n => n.id !== note.id);
+          saveNotes(state.activeSectionId, updated);
+          renderNotes();
+          showToast('یادداشت حذف شد.');
+        });
+        el.notesList.appendChild(card);
+      });
+    }
+
+    document.getElementById('btn-add-note').addEventListener('click', () => {
+      const text = el.noteInput.value.trim();
+      if (!text) return;
+      const notes = getNotes(state.activeSectionId);
+      notes.unshift({
+        id: 'n_' + Date.now(),
+        text,
+        date: new Date().toLocaleDateString('fa-IR')
+      });
+      saveNotes(state.activeSectionId, notes);
+      el.noteInput.value = '';
+      renderNotes();
+      showToast('یادداشت ذخیره شد.');
+    });
+
+    document.getElementById('btn-export-notes').addEventListener('click', () => {
+      let content = 'یادداشت‌های مطالعه کتاب اپیدمیولوژی گوردیس (فصل ۱ و ۲)\n========================================\n\n';
+      let count = 0;
+      BOOK_SECTIONS.forEach(sec => {
+        const notes = getNotes(sec.id);
+        if (notes.length) {
+          content += `### ${sec.shortNum}. ${sec.title} (${sec.pages})\n`;
+          notes.forEach((n, i) => {
+            content += `${i + 1}. [${n.date}] ${n.text}\n`;
+            count++;
+          });
+          content += '\n';
+        }
+      });
+      if (!count) {
+        showToast('هنوز هیچ یادداشتی برای دانلود ثبت نشده است.');
+        return;
+      }
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gordis-study-notes.txt';
+      a.click();
+      showToast('فایل یادداشت‌ها دانلود شد.');
+    });
+
+    /* ==================== اتصال رویدادهای نوار ابزار ==================== */
+    document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+      el.sidebar.classList.toggle('collapsed');
+    });
+    document.getElementById('btn-toggle-notes').addEventListener('click', () => {
+      el.notesPanel.classList.toggle('collapsed');
+    });
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark'));
+    });
+    document.getElementById('btn-font-inc').addEventListener('click', () => {
+      if (state.fontSize < 22) { state.fontSize += 1; applyFontSize(); }
+    });
+    document.getElementById('btn-font-dec').addEventListener('click', () => {
+      if (state.fontSize > 13) { state.fontSize -= 1; applyFontSize(); }
+    });
+    el.searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderTOC();
+    });
+
+    el.viewTabs.querySelectorAll('.view-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        el.viewTabs.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.viewMode = tab.dataset.mode;
+        renderSection();
+      });
+    });
+
+    /* ==================== راه‌اندازی اولیه ==================== */
+    (function init() {
+      applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) === 'dark');
+      applyFontSize();
+      if (window.innerWidth <= 960) {
+        el.sidebar.classList.add('collapsed');
+        el.notesPanel.classList.add('collapsed');
+      }
+      renderTOC();
+      renderSection();
+      renderNotes();
+    })();
+  </script>
+</body>
+</html>
